@@ -198,6 +198,26 @@ a { color: inherit; text-decoration: none; }
 
 .session { padding: clamp(5rem, 12vw, 9rem) 0; }
 
+/* ---------- Demo video ---------- */
+.session.video { padding-top: 0; }
+.video-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 2rem 3rem -1rem rgba(0, 0, 0, 0.55);
+  background: #000;
+  aspect-ratio: 528 / 1152;
+}
+.video-wrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- Feature grid (what Nova Diary can do) ---------- */
 .feature-grid {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem;
