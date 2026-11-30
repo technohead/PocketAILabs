@@ -93,6 +93,7 @@ body {
 h1, h2, h3, h4, .brand-name {
   font-family: var(--font-display);
   line-height: 1.08; letter-spacing: -0.028em; font-weight: 700;
+  text-wrap: balance;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -106,7 +107,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
-  font-weight: 600; font-size: 0.95rem; padding: 0.85em 1.5em; border-radius: 999px;
+  font-weight: 600; font-size: 0.95rem; padding: 0.85em 1.5em; border-radius: 12px;
   cursor: pointer; border: 1px solid transparent;
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s;
   white-space: nowrap;
@@ -411,7 +412,7 @@ a { color: inherit; text-decoration: none; }
 .perf-copy .kicker { margin-bottom: 1rem; }
 .check-list { list-style: none; display: grid; grid-template-columns: auto max-content 1fr; gap: 1.2rem 1rem; margin-top: 2rem; align-items: start; }
 .check-list li { display: contents; color: var(--muted); }
-.check-list li .tick { width: 28px; height: 28px; min-width: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--grad-soft); font-size: 0.95rem; margin-top: 0.05rem; }
+.check-list li .tick { width: 28px; height: 28px; min-width: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--grad); color: #1a0f2e; font-size: 0.95rem; font-weight: 800; margin-top: 0.05rem; }
 .check-list li b { color: var(--text); line-height: 1.5; }
 .check-list li .desc { line-height: 1.5; }
 .perf-stats {
@@ -442,10 +443,7 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.05;
   font-weight: 800;
   display: block;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--cyan);
 }
 .stat span {
   color: var(--muted);
@@ -460,6 +458,7 @@ a { color: inherit; text-decoration: none; }
 .perf-check-highlight.tick {
   background: var(--grad);
   color: #1a0f2e;
+  font-weight: 800;
 }
 .perf-check-highlight b {
   background: var(--grad);

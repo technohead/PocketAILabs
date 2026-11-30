@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="kartoonify.css?v=4" />
+  <link rel="stylesheet" href="kartoonify.css?v=5" />
 </head>
 <body id="top">
   <div class="ambient" aria-hidden="true"></div>
@@ -239,10 +239,10 @@
           </p>
         </div>
         <ul class="check-list">
-          <li><span class="tick" aria-hidden="true">🎨</span><b>Style Intensity</b><span class="desc">— how aggressively the model re-renders you, from a subtle cartoon tint to a full-body transformation.</span></li>
-          <li><span class="tick" aria-hidden="true">🔍</span><b>Detail Level</b><span class="desc">— trading speed for finer, more coherent output with more sampling steps.</span></li>
-          <li><span class="tick" aria-hidden="true">🙂</span><b>Preserve Faces</b><span class="desc">— keep your likeness tighter, or let the style run free across your whole face.</span></li>
-          <li><span class="tick" aria-hidden="true">✨</span><b>Stylization</b><span class="desc">— push the cartoon look further with bolder outlines, flatter colors, and higher saturation.</span></li>
+          <li><span class="tick" aria-hidden="true">&#10003;</span><b>Style Intensity</b><span class="desc">— how aggressively the model re-renders you, from a subtle cartoon tint to a full-body transformation.</span></li>
+          <li><span class="tick" aria-hidden="true">&#10003;</span><b>Detail Level</b><span class="desc">— trading speed for finer, more coherent output with more sampling steps.</span></li>
+          <li><span class="tick" aria-hidden="true">&#10003;</span><b>Preserve Faces</b><span class="desc">— keep your likeness tighter, or let the style run free across your whole face.</span></li>
+          <li><span class="tick" aria-hidden="true">&#10003;</span><b>Stylization</b><span class="desc">— push the cartoon look further with bolder outlines, flatter colors, and higher saturation.</span></li>
         </ul>
       </div>
     </section>
@@ -349,12 +349,12 @@
             data ever leaving your device.
           </p>
           <ul class="check-list">
-            <li><span class="tick perf-check-highlight" aria-hidden="true">🍎</span><b>iOS → Neural Engine</b><span class="desc perf-check-highlight">&mdash; runs on Apple&rsquo;s <b>Core ML</b> pipeline on the Neural Engine, with Metal as a lightweight fallback. This is the fast path &mdash; a generation is roughly <b>10–20×</b> quicker than the older Metal-only route, using only a handful of sampling steps.</span></li>
-            <li><span class="tick perf-check-highlight" aria-hidden="true">⚙️</span><b>Snapdragon → NPU</b><span class="desc perf-check-highlight">&mdash; routes to Qualcomm&rsquo;s <b>QNN / HTP</b> NPU, matched to the exact Snapdragon generation (V68, V69, V73+). Everything else on Android falls back to the Vulkan GPU, then the CPU.</span></li>
-            <li><span class="tick" aria-hidden="true">🔒</span><b>100% private</b><span class="desc">&mdash; your photos stay on your device and aren't uploaded or stored anywhere &mdash; unless you choose to share an image or turn it into a product.</span></li>
-            <li><span class="tick" aria-hidden="true">📡</span><b>Works offline</b><span class="desc">&mdash; generate avatars on a flight, in a tunnel, or anywhere without signal.</span></li>
-            <li><span class="tick" aria-hidden="true">🎯</span><b>Face-perfect</b><span class="desc">&mdash; two-pass mask-based preservation with ML Kit keeps your likeness accurate.</span></li>
-            <li><span class="tick" aria-hidden="true">🔄</span><b>Graceful fallback</b><span class="desc">&mdash; if a fast engine is unavailable (older phones, throttling), Kartoonify seamlessly moves to the next engine &mdash; never stalls.</span></li>
+            <li><span class="tick perf-check-highlight" aria-hidden="true">&#10003;</span><b>iOS → Neural Engine</b><span class="desc perf-check-highlight">&mdash; runs on Apple&rsquo;s <b>Core ML</b> pipeline on the Neural Engine, with Metal as a lightweight fallback. This is the fast path &mdash; a generation is roughly <b>10–20×</b> quicker than the older Metal-only route, using only a handful of sampling steps.</span></li>
+            <li><span class="tick perf-check-highlight" aria-hidden="true">&#10003;</span><b>Snapdragon → NPU</b><span class="desc perf-check-highlight">&mdash; routes to Qualcomm&rsquo;s <b>QNN / HTP</b> NPU, matched to the exact Snapdragon generation (V68, V69, V73+). Everything else on Android falls back to the Vulkan GPU, then the CPU.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><b>100% private</b><span class="desc">&mdash; your photos stay on your device and aren't uploaded or stored anywhere &mdash; unless you choose to share an image or turn it into a product.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><b>Works offline</b><span class="desc">&mdash; generate avatars on a flight, in a tunnel, or anywhere without signal.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><b>Face-perfect</b><span class="desc">&mdash; two-pass mask-based preservation with ML Kit keeps your likeness accurate.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><b>Graceful fallback</b><span class="desc">&mdash; if a fast engine is unavailable (older phones, throttling), Kartoonify seamlessly moves to the next engine &mdash; never stalls.</span></li>
           </ul>
         </div>
         <div class="perf-stats">
