@@ -147,4 +147,3 @@ function bindNotifyForm(formId, emailId, errorId, statusId, appName) {
 }
 
 bindNotifyForm("notifyForm", "notifyEmail", "notifyError", "notifyStatus", "Kartoonify");
-bindNotifyForm("notifyForm", "notifyEmail", "notifyError", "notifyStatus", "SmartReceipts");
