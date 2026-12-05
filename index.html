@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body id="top">
   <div class="ambient" aria-hidden="true"></div>
@@ -50,12 +50,14 @@
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="container hero-inner">
+      <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner hero-split">
         <div class="hero-copy">
           <span class="pill"><span class="pill-dot" aria-hidden="true"></span> On-device AI · No cloud</span>
           <h1>Intelligence that runs <span class="grad-text">right here.</span></h1>
@@ -73,6 +75,31 @@
             <li><b data-count="1">0</b>app live now</li>
             <li><b data-count="0">0</b>bytes uploaded</li>
           </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="console" aria-label="Illustration of an on-device AI session">
+            <div class="console-bar">
+              <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="console-title mono">pocket-ai — local session</span>
+              <span class="console-live mono" aria-hidden="true"><i></i>LIVE</span>
+            </div>
+            <div class="console-body mono" id="consoleBody" aria-hidden="true"></div>
+            <div class="console-foot mono">
+              <span>LATENCY <b id="metricLat">12</b>ms</span>
+              <span>EGRESS <b>0 B</b></span>
+              <span>ENGINE <b>LOCAL</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="spec-strip" role="list">
+          <div class="spec-cell" role="listitem"><span class="k">sys.status</span><span class="v"><em>&#9679;</em> online</span></div>
+          <div class="spec-cell" role="listitem"><span class="k">inference</span><span class="v">100% on-device</span></div>
+          <div class="spec-cell" role="listitem"><span class="k">net.egress</span><span class="v">0 bytes</span></div>
+          <div class="spec-cell" role="listitem"><span class="k">offline</span><span class="v">ready</span></div>
         </div>
       </div>
     </section>
@@ -96,7 +123,7 @@
 
         <div class="app-cards">
           <!-- Kartoonify -->
-          <article class="app-card">
+          <article class="app-card" data-tilt>
             <figure class="app-thumb thumb-live" aria-hidden="true">
               <img src="kartoonify/assets/images/kartoonify/splash_landscape.jpeg" alt="" loading="lazy" />
             </figure>
@@ -114,7 +141,7 @@
           </article>
 
           <!-- Nova Diary -->
-          <article class="app-card">
+          <article class="app-card" data-tilt>
             <figure class="app-thumb thumb-wip" aria-hidden="true">
               <img src="nova_diary/assets/featured-graphic.jpeg" alt="" loading="lazy" />
             </figure>
@@ -132,7 +159,7 @@
           </article>
 
           <!-- SmartReceipts -->
-          <article class="app-card">
+          <article class="app-card" data-tilt>
             <figure class="app-thumb thumb-wip" aria-hidden="true">
               <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -170,19 +197,44 @@
           <h2>Your phone is the server.</h2>
           <p class="section-sub">Every app is engineered so the smartest part of it never has to touch the network.</p>
         </div>
+        <div class="pipeline" aria-label="How on-device inference works">
+          <div class="pipe-step">
+            <span class="n">01 / capture</span>
+            <span class="t">Snap or write</span>
+            <span class="d">photo · receipt · entry</span>
+          </div>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipe-step">
+            <span class="n">02 / infer</span>
+            <span class="t">Run the model</span>
+            <span class="d">neural engine · npu</span>
+          </div>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipe-step">
+            <span class="n">03 / done</span>
+            <span class="t">Nothing leaves</span>
+            <span class="d">egress: 0 bytes</span>
+          </div>
+        </div>
         <div class="card-grid">
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🔒</div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </div>
             <h3>Private by default</h3>
             <p>Your photos, your words, your data — they never leave the device. No account, no cloud, no data to leak.</p>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">⚡</div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5h6.5l-1 8L18.5 10H12l1-7.5z"/></svg>
+            </div>
             <h3>Fast in your pocket</h3>
             <p>Local inference on your Neural Engine or NPU means results in seconds — no queue, no rate limits, no wait.</p>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">📡</div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5h10a4 4 0 0 0 .6-7.96 5.5 5.5 0 0 0-10.7-.94 4.5 4.5 0 0 0 .1 8.9z"/><path d="M4 4l16 16"/></svg>
+            </div>
             <h3>Works offline</h3>
             <p>After a one-time model download, everything runs on-device. No signal, no server, no internet needed.</p>
           </article>
@@ -192,6 +244,7 @@
 
     <!-- CTA -->
     <section class="section cta-band">
+      <div class="cta-orb" aria-hidden="true"></div>
       <div class="container cta-inner">
         <span class="kicker">// Get started</span>
         <h2>Start with <span class="grad-text">Kartoonify Lite.</span></h2>
@@ -226,6 +279,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

@@ -721,3 +721,38 @@ a { color: inherit; text-decoration: none; }
   .zazzle-grid { grid-template-columns: 1fr; }
   .zazzle-card img { height: 220px; }
 }
+
+/* =====================================================================
+   Effects pass — neural canvas · scroll progress · tilt + cursor glow
+   ===================================================================== */
+
+/* Scroll progress bar (inside sticky header) */
+.scroll-progress {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 0;
+  background: var(--grad); box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+  z-index: 51; transition: width 0.08s linear;
+}
+.site-header.scrolled {
+  background: rgba(5, 7, 15, 0.82);
+  box-shadow: 0 14px 44px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* Neural particle canvas — fills the hero, behind content */
+.neural-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; opacity: 0.55; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 50% 30%, #000 30%, transparent 88%);
+  mask-image: radial-gradient(ellipse 95% 90% at 50% 30%, #000 30%, transparent 88%);
+}
+.hero .hero-inner { position: relative; z-index: 1; }
+
+/* Subtle 3D tilt + cursor-follow glow on [data-tilt] cards */
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+[data-tilt]::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 2;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(139, 92, 246, 0.16), transparent 62%);
+}
+[data-tilt]:hover::after { opacity: 1; }
+.edition-card[data-tilt] { overflow: hidden; }

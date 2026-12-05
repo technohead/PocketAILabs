@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="nova-diary.css?v=7" />
+  <link rel="stylesheet" href="nova-diary.css?v=8" />
 </head>
 <body id="top">
   <div class="ambient" aria-hidden="true"></div>
@@ -60,12 +60,14 @@
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main>
     <!-- Hero -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
+      <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hero-copy">
           <span class="pill"><span class="pill-dot" aria-hidden="true"></span> By Pocket AI Labs · On-device AI</span>
@@ -87,7 +89,7 @@
         </div>
 
         <div class="hero-visual" id="preview" aria-label="Nova Diary preview">
-          <figure class="shot-scene">
+          <figure data-tilt class="shot-scene">
             <div class="shot-frame">
               <img src="assets/screenshots/timeline-ios.png" alt="The Nova Diary timeline: a prompt from Nova, a mood picker, and the month calendar" width="1206" height="2622" fetchpriority="high" />
             </div>
@@ -121,42 +123,42 @@
           <p class="section-sub">Write, draw, attach, and record &mdash; mix everything into one private journal that lives only on your device.</p>
         </div>
         <div class="feature-grid">
-          <article class="feature-card reveal">
+          <article data-tilt class="feature-card reveal">
             <span class="feature-emoji" aria-hidden="true">&#128221;</span>
             <h3>Write your story</h3>
             <p>Freeform journaling with no pressure. Jot a line, a page, or a whole day &mdash; Nova Diary keeps it all private.</p>
           </article>
-          <article class="feature-card reveal">
+          <article data-tilt class="feature-card reveal">
             <span class="feature-emoji" aria-hidden="true">&#128247;</span>
             <h3>Attach photos &amp; drawings</h3>
             <p>Snag a snap, pull one from your gallery, or draw your own. Attachments stay put inside the app &mdash; nowhere else.</p>
           </article>
-          <article class="feature-card reveal">
+          <article data-tilt class="feature-card reveal">
             <span class="feature-emoji" aria-hidden="true">&#127908;</span>
             <h3>Voice notes</h3>
             <p>Record how your day felt instead of typing it. Voice memos become part of your entry, on-device only.</p>
           </article>
-          <article class="feature-card reveal">
+          <article data-tilt class="feature-card reveal">
             <span class="feature-emoji" aria-hidden="true">&#128426;</span>
             <h3>Chat with Nova</h3>
             <p>Nova is your friendly diary companion. Tell it what's on your mind, and it responds right there on your phone.</p>
           </article>
-          <article class="feature-card reveal">
+          <article data-tilt class="feature-card reveal">
             <span class="feature-emoji" aria-hidden="true">&#128274;</span>
             <h3>Locked away safely</h3>
             <p>Protect your diary with a passcode or Face ID. Your entries stay locked and on your device, always.</p>
           </article>
-          <article class="feature-card reveal">
+          <article data-tilt class="feature-card reveal">
             <span class="feature-emoji" aria-hidden="true">&#128266;</span>
             <h3>Search your diary</h3>
             <p>Find that perfect memory quickly with on-device search. Nothing is indexed anywhere but the app.</p>
           </article>
-          <article class="feature-card reveal">
+          <article data-tilt class="feature-card reveal">
             <span class="feature-emoji" aria-hidden="true">&#x1F5E3;</span>
             <h3>Natural voices</h3>
             <p>Lifelike on-device neural voices &mdash; each companion speaks with its own voice. One-time ~146&nbsp;MB download, fully offline after. Premium.</p>
           </article>
-          <article class="feature-card wide reveal">
+          <article data-tilt class="feature-card wide reveal">
             <span class="feature-emoji" aria-hidden="true">&#128104;&#8205;&#128105;</span>
             <div>
               <h3>Parent check-ins</h3>
@@ -176,25 +178,25 @@
           <p class="section-sub">A few real screens from the app &mdash; everything you see here runs on your device.</p>
         </div>
         <div class="shot-grid">
-          <figure class="shot">
+          <figure data-tilt class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/lock-ios.png" alt="The lock screen with Face and Touch ID unlock and a passcode" width="1206" height="2622" loading="lazy" />
             </div>
             <figcaption>Yours alone</figcaption>
           </figure>
-          <figure class="shot">
+          <figure data-tilt class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/new-entry.png" alt="Writing a new diary entry with text, a mood, and an attached photo" width="1272" height="2772" loading="lazy" />
             </div>
             <figcaption>Write your day</figcaption>
           </figure>
-          <figure class="shot">
+          <figure data-tilt class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/nova-chat.png" alt="Chatting with Nova, who replies to a drawing you shared and asks a follow-up question" width="1272" height="2772" loading="lazy" />
             </div>
             <figcaption>Chat with Nova</figcaption>
           </figure>
-          <figure class="shot">
+          <figure data-tilt class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/vault.png" alt="The vault: your privacy promise, profile, and lock safeguards" width="1272" height="2772" loading="lazy" />
             </div>
@@ -225,7 +227,7 @@
             <a href="#personalities" class="btn btn-ghost btn-sm">Meet the six companions <span aria-hidden="true">&rarr;</span></a>
           </div>
           <div class="hero-visual reveal" aria-label="Chat with Nova">
-            <figure class="shot-scene">
+            <figure data-tilt class="shot-scene">
               <div class="shot-frame">
                 <img src="assets/screenshots/nova-chat.png" alt="Nova replying to a drawing shared in the diary, with a follow-up prompt" width="1272" height="2772" loading="lazy" />
               </div>
@@ -248,7 +250,7 @@
           </p>
         </div>
         <div class="persona-grid">
-          <article class="persona-card reveal" style="--pc:#8A6FE8; --pc-bubble:#EFE9FD;">
+          <article data-tilt class="persona-card reveal" style="--pc:#8A6FE8; --pc-bubble:#EFE9FD;">
             <div class="persona-top">
               <span class="persona-avatar" aria-hidden="true">&#10024;</span>
               <div class="persona-id">
@@ -268,7 +270,7 @@
               <span class="persona-hint">Tell Nova anything&hellip;</span>
             </div>
           </article>
-          <article class="persona-card reveal" style="--pc:#F89B88; --pc-bubble:#FFE9E2;">
+          <article data-tilt class="persona-card reveal" style="--pc:#F89B88; --pc-bubble:#FFE9E2;">
             <div class="persona-top">
               <span class="persona-avatar" aria-hidden="true">&#9889;</span>
               <div class="persona-id">
@@ -288,7 +290,7 @@
               <span class="persona-hint">Tell me your wins, big or small&hellip;</span>
             </div>
           </article>
-          <article class="persona-card reveal" style="--pc:#FAD368; --pc-bubble:#FFF6D6;">
+          <article data-tilt class="persona-card reveal" style="--pc:#FAD368; --pc-bubble:#FFF6D6;">
             <div class="persona-top">
               <span class="persona-avatar" aria-hidden="true">&#127807;</span>
               <div class="persona-id">
@@ -308,7 +310,7 @@
               <span class="persona-hint">Share whatever&rsquo;s on your heart&hellip;</span>
             </div>
           </article>
-          <article class="persona-card reveal" style="--pc:#9FDCB0; --pc-bubble:#E7F6EC;">
+          <article data-tilt class="persona-card reveal" style="--pc:#9FDCB0; --pc-bubble:#E7F6EC;">
             <div class="persona-top">
               <span class="persona-avatar" aria-hidden="true">&#128516;</span>
               <div class="persona-id">
@@ -328,7 +330,7 @@
               <span class="persona-hint">Tell me something silly&hellip;</span>
             </div>
           </article>
-          <article class="persona-card reveal" style="--pc:#A7B8F0; --pc-bubble:#ECF0FC;">
+          <article data-tilt class="persona-card reveal" style="--pc:#A7B8F0; --pc-bubble:#ECF0FC;">
             <div class="persona-top">
               <span class="persona-avatar" aria-hidden="true">&#127769;</span>
               <div class="persona-id">
@@ -348,7 +350,7 @@
               <span class="persona-hint">Share your dreams and stories&hellip;</span>
             </div>
           </article>
-          <article class="persona-card reveal" style="--pc:#F6A76C; --pc-bubble:#FDEFE0;">
+          <article data-tilt class="persona-card reveal" style="--pc:#F6A76C; --pc-bubble:#FDEFE0;">
             <div class="persona-top">
               <span class="persona-avatar" aria-hidden="true">&#129517;</span>
               <div class="persona-id">
@@ -539,6 +541,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
