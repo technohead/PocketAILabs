@@ -11,12 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=11" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
 </head>
 <body id="top">
   <div class="ambient" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
-  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -44,8 +43,6 @@
         <a href="smartreceipts.html">SmartReceipts</a>
       </nav>
 
-      <a href="kartoonify/kartoonify.html" class="btn btn-primary btn-sm" style="display:none">Try it</a>
-
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
@@ -56,7 +53,6 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
       <div class="container hero-inner hero-split">
         <div class="hero-copy">
           <span class="pill"><span class="pill-dot" aria-hidden="true"></span> On-device AI · No cloud</span>
@@ -82,11 +78,10 @@
             <div class="console-bar">
               <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="console-title mono">pocket-ai — local session</span>
-              <span class="console-live mono" aria-hidden="true"><i></i>LIVE</span>
             </div>
             <div class="console-body mono" id="consoleBody" aria-hidden="true"></div>
             <div class="console-foot mono">
-              <span>LATENCY <b id="metricLat">12</b>ms</span>
+              <span>LATENCY <b>12</b>ms</span>
               <span>EGRESS <b>0 B</b></span>
               <span>ENGINE <b>LOCAL</b></span>
             </div>
@@ -104,26 +99,18 @@
       </div>
     </section>
 
-    <!-- Ticker -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>On-device AI</span><span>No cloud</span><span>100% private</span><span>Works offline</span><span>Zero uploads</span><span>Neural Engine</span><span>NPU-accelerated</span><span>Local inference</span>
-        <span>On-device AI</span><span>No cloud</span><span>100% private</span><span>Works offline</span><span>Zero uploads</span><span>Neural Engine</span><span>NPU-accelerated</span><span>Local inference</span>
-      </div>
-    </div>
-
     <!-- App lineup -->
     <section class="section" id="apps">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">// Our apps</span>
+          <span class="kicker">Our apps</span>
           <h2>Built for the device in your pocket.</h2>
           <p class="section-sub">Each app is engineered from the same principle — your data stays yours, inference stays local, and nothing ever leaves the device.</p>
         </div>
 
         <div class="app-cards">
           <!-- Kartoonify -->
-          <article class="app-card" data-tilt>
+          <article class="app-card">
             <figure class="app-thumb thumb-live" aria-hidden="true">
               <img src="kartoonify/assets/images/kartoonify/splash_landscape.jpeg" alt="" loading="lazy" />
             </figure>
@@ -141,7 +128,7 @@
           </article>
 
           <!-- Nova Diary -->
-          <article class="app-card" data-tilt>
+          <article class="app-card">
             <figure class="app-thumb thumb-wip" aria-hidden="true">
               <img src="nova_diary/assets/featured-graphic.jpeg" alt="" loading="lazy" />
             </figure>
@@ -159,7 +146,7 @@
           </article>
 
           <!-- SmartReceipts -->
-          <article class="app-card" data-tilt>
+          <article class="app-card">
             <figure class="app-thumb thumb-wip" aria-hidden="true">
               <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -193,7 +180,7 @@
     <section class="section" id="why" style="background: var(--bg-soft); border-block: 1px solid var(--line);">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">// Why on-device</span>
+          <span class="kicker">Why on-device</span>
           <h2>Your phone is the server.</h2>
           <p class="section-sub">Every app is engineered so the smartest part of it never has to touch the network.</p>
         </div>
@@ -244,9 +231,8 @@
 
     <!-- CTA -->
     <section class="section cta-band">
-      <div class="cta-orb" aria-hidden="true"></div>
       <div class="container cta-inner">
-        <span class="kicker">// Get started</span>
+        <span class="kicker">Get started</span>
         <h2>Start with <span class="grad-text">Kartoonify Lite.</span></h2>
         <p>Free on Google Play. No account, no uploads, works offline — and the rest of the lab is on the way.</p>
         <a class="btn btn-primary btn-lg" href="https://play.google.com/store/apps/details?id=com.pocketailabs.kartoonify.lite&hl=en_US" rel="noopener">Get Kartoonify on the Play Store <span aria-hidden="true">&rarr;</span></a>
@@ -279,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

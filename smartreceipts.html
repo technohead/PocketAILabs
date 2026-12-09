@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=11" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
   <style>
     .sr { padding: clamp(5rem, 12vw, 8.5rem) 0; position: relative; }
     .sr-inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; position: relative; z-index: 1; }
@@ -57,8 +57,9 @@
 
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 0; align-items: stretch; }
     .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-card); transition: transform 0.32s var(--ease), border-color 0.32s, background 0.32s; display: flex; flex-direction: column; }
-    .feature:hover { transform: translateY(-6px); border-color: rgba(167,139,250,0.42); background: var(--surface-hi); }
-    .feature .fi { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; background: var(--grad-soft); border: 1px solid rgba(167,139,250,0.3); font-size: 1.3rem; margin-bottom: 1.1rem; }
+    .feature:hover { transform: translateY(-4px); border-color: var(--line-hi); background: var(--surface-hi); }
+    .feature .fi { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent); margin-bottom: 1.15rem; }
+    .feature .fi svg { width: 22px; height: 22px; }
     .feature h3 { font-size: 1.12rem; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
     .feature p { color: var(--text-dim); font-size: 0.93rem; line-height: 1.6; }
 
@@ -76,7 +77,6 @@
 <body id="top">
   <div class="ambient" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
-  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -172,38 +172,38 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head center">
-          <span class="kicker">// Features</span>
+          <span class="kicker">Features</span>
           <h2>Everything you need to keep receipts under control</h2>
           <p class="section-sub">Built to run natively and offline, on the fastest chip your phone offers.</p>
         </div>
         <div class="features-grid">
           <article class="feature">
-            <div class="fi">📸</div>
+            <div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
             <h3>Camera &amp; gallery scan</h3>
             <p>Point your camera at a receipt, or pick one from your gallery. On-device AI extracts the store, date, items, total, and currency &mdash; no uploads.</p>
           </article>
           <article class="feature">
-            <div class="fi">🧠</div>
+            <div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
             <h3>Local AI extraction</h3>
             <p>A multimodal on-device model reads the receipt text. Runs in-process with an NPU/GPU-first pipeline and an automatic CPU fallback.</p>
           </article>
           <article class="feature">
-            <div class="fi">📊</div>
+            <div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
             <h3>Insights &amp; analytics</h3>
             <p>See spending by category, track trends, and get monthly projections — all organized from your receipts, never leaving your phone.</p>
           </article>
           <article class="feature">
-            <div class="fi">💳</div>
+            <div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
             <h3>Multi-currency</h3>
             <p>Per-receipt currency detection (USD, EUR, GBP, JPY) with locale-aware formatting and a configurable default currency.</p>
           </article>
           <article class="feature">
-            <div class="fi">🔐</div>
+            <div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
             <h3>Biometric lock</h3>
             <p>Lock the app behind Face ID or fingerprint, with configurable auto-lock timing. Your receipts stay yours.</p>
           </article>
           <article class="feature">
-            <div class="fi">📦</div>
+            <div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></div>
             <h3>Backup &amp; restore</h3>
             <p>Export everything to portable .srcpt files and restore instantly. Automatic backups keep your history safe, locally.</p>
           </article>
@@ -239,6 +239,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
