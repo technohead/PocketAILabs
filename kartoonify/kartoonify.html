@@ -20,11 +20,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="kartoonify.css?v=7" />
+  <link rel="stylesheet" href="kartoonify.css?v=6" />
 </head>
 <body id="top">
   <div class="ambient" aria-hidden="true"></div>
   <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a href="../index.html" class="brand" aria-label="Pocket AI Labs home">
@@ -67,6 +68,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
+      <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hero-copy">
           <span class="pill"><span class="pill-dot" aria-hidden="true"></span> By Pocket AI Labs · On-device AI</span>
@@ -89,7 +91,7 @@
         </div>
 
         <div class="hero-visual" id="preview" aria-label="Before and after preview">
-          <div class="comparison">
+          <div class="comparison" data-tilt>
             <figure class="compare-side before">
               <picture>
   <source type="image/webp" srcset="assets/images/kartoonify/original_512.webp" />
@@ -138,7 +140,7 @@
           </p>
         </div>
         <div class="edition-grid">
-          <article class="edition-card lite">
+          <article data-tilt class="edition-card lite">
             <span class="edition-flag flag-live">Now live</span>
             <h3>Kartoonify Lite</h3>
             <p class="edition-price">Free <span>&middot; no subscription</span></p>
@@ -150,7 +152,7 @@
               <li>One small banner ad</li>
             </ul>
           </article>
-          <article class="edition-card full">
+          <article data-tilt class="edition-card full">
             <span class="edition-flag">Follows after Lite</span>
             <h3>Kartoonify</h3>
             <p class="edition-price">One-time purchase <span>&middot; no subscription</span></p>
@@ -177,49 +179,49 @@
         <p class="section-sub">Your original, then six built-in looks &mdash; pick the style that fits your mood, or write your own custom prompt to go beyond the defaults.</p>
       </div>
       <div class="style-grid">
-        <figure class="style-card original"><picture>
+        <figure data-tilt class="style-card original"><picture>
   <source type="image/webp" srcset="assets/images/kartoonify/original_512.webp" />
   <img class="style-img" src="assets/images/kartoonify/original_512.png" alt="The original photo, untouched" width="220" height="275" loading="lazy">
 </picture>
   <figcaption class="hover-caption"><b>Original</b><span>Your photo, untouched</span></figcaption></figure>
-        <figure class="style-card s1">
+        <figure data-tilt class="style-card s1">
       <picture>
         <source type="image/webp" srcset="assets/images/kartoonify/cartoon_512.webp" />
         <img class="style-img" src="assets/images/kartoonify/cartoon_512.png" alt="Cartoon style output" width="220" height="275" loading="lazy">
 
       </picture>
       <figcaption class="hover-caption"><b>Cartoon</b><span>Blocky colors &amp; crisp outlines</span></figcaption></figure>
-        <figure class="style-card s2"><picture>
+        <figure data-tilt class="style-card s2"><picture>
   <source type="image/webp" srcset="assets/images/kartoonify/anime_512.webp" />
   <img class="style-img" src="assets/images/kartoonify/anime_512.png" alt="Anime style output" width="220" height="275" loading="lazy">
 
       </picture>
       <figcaption class="hover-caption"><b>Anime</b><span>Bright-eyed, big-haired animation</span></figcaption></figure>
-        <figure class="style-card s3"><picture>
+        <figure data-tilt class="style-card s3"><picture>
   <source type="image/webp" srcset="assets/images/kartoonify/oil_painting_512.webp" />
   <img class="style-img" src="assets/images/kartoonify/oil_painting_512.png" alt="Oil Paint style output" width="220" height="275" loading="lazy">
 
       </picture>
       <figcaption class="hover-caption"><b>Oil Paint</b><span>Rich, textured painterly strokes</span></figcaption></figure>
-        <figure class="style-card s4"><picture>
+        <figure data-tilt class="style-card s4"><picture>
   <source type="image/webp" srcset="assets/images/kartoonify/sketch_512.webp" />
   <img class="style-img" src="assets/images/kartoonify/sketch_512.png" alt="Sketch style output" width="220" height="275" loading="lazy">
 
       </picture>
       <figcaption class="hover-caption"><b>Sketch</b><span>Finely rendered graphite line-art</span></figcaption></figure>
-        <figure class="style-card s5"><picture>
+        <figure data-tilt class="style-card s5"><picture>
   <source type="image/webp" srcset="assets/images/kartoonify/water_color_512.webp" />
   <img class="style-img" src="assets/images/kartoonify/water_color_512.png" alt="Water Color style output" width="220" height="275" loading="lazy">
 
       </picture>
       <figcaption class="hover-caption"><b>Water Color</b><span>Soft, blended watercolor washes</span></figcaption></figure>
-        <figure class="style-card s6"><picture>
+        <figure data-tilt class="style-card s6"><picture>
   <source type="image/webp" srcset="assets/images/kartoonify/pixel_art_512.webp" />
   <img class="style-img" src="assets/images/kartoonify/pixel_art_512.png" alt="Pixel Art style output" width="220" height="275" loading="lazy">
 
       </picture>
       <figcaption class="hover-caption"><b>Pixel Art</b><span>Retro 8-bit style pixelation</span></figcaption></figure>
-        <figure class="style-card s7"><picture>
+        <figure data-tilt class="style-card s7"><picture>
   <source type="image/webp" srcset="assets/images/kartoonify/output_512.webp" />
   <img class="style-img" src="assets/images/kartoonify/cartoon_512.png" alt="Kartoonify style output" width="220" height="275" loading="lazy">
 
@@ -262,32 +264,33 @@
           </p>
         </div>
         <div class="zazzle-grid" id="zazzle-gallery">
-          <a class="zazzle-card" href="https://www.zazzle.com/kartoonify_canvas_print-256438174979296552" target="_blank" rel="noopener sponsored">
+          <a data-tilt class="zazzle-card" href="https://www.zazzle.com/kartoonify_canvas_print-256438174979296552" target="_blank" rel="noopener sponsored">
             <img src="assets/images/kartoonify/zazzle/canvas.jpg" alt="Kartoonify cartoon on a stretched canvas print" loading="lazy" />
             <span class="zazzle-tag">Canvas Print</span>
             <span class="zazzle-price">From $20</span>
           </a>
-          <a class="zazzle-card" href="https://www.zazzle.com/kartoonify_print-256875841075244420" target="_blank" rel="noopener sponsored">
+          <a data-tilt class="zazzle-card" href="https://www.zazzle.com/kartoonify_print-256875841075244420" target="_blank" rel="noopener sponsored">
             <img src="assets/images/kartoonify/zazzle/print.jpg" alt="Kartoonify cartoon poster print" loading="lazy" />
             <span class="zazzle-tag">Poster Print</span>
             <span class="zazzle-price">From $32</span>
           </a>
-          <a class="zazzle-card" href="https://www.zazzle.com/kartoonify_t_shirt-256470504046263326" target="_blank" rel="noopener sponsored">
+          <a data-tilt class="zazzle-card" href="https://www.zazzle.com/kartoonify_t_shirt-256470504046263326" target="_blank" rel="noopener sponsored">
             <img src="assets/images/kartoonify/zazzle/t-shirt.jpg" alt="Kartoonify cartoon printed on a t-shirt" loading="lazy" />
             <span class="zazzle-tag">T-Shirt</span>
             <span class="zazzle-price">From $19</span>
           </a>
-          <a class="zazzle-card" href="https://www.zazzle.com/kartoonify_mugs-256886499100142319" target="_blank" rel="noopener sponsored">
+          <a data-tilt class="zazzle-card" href="https://www.zazzle.com/kartoonify_mugs-256886499100142319" target="_blank" rel="noopener sponsored">
             <img src="assets/images/kartoonify/zazzle/mugs.jpg" alt="Kartoonify cartoon mug" loading="lazy" />
             <span class="zazzle-tag">Mug</span>
             <span class="zazzle-price">From $17</span>
           </a>
-          <a class="zazzle-card" href="https://www.zazzle.com/store/kartoonify" target="_blank" rel="noopener sponsored">
+          <a data-tilt class="zazzle-card" href="https://www.zazzle.com/store/kartoonify" target="_blank" rel="noopener sponsored">
             <img src="assets/images/kartoonify/zazzle/selfieboard.jpg" alt="Kartoonify cartoon printed on a selfie light board" loading="lazy" />
             <span class="zazzle-tag">Selfie Board</span>
             <span class="zazzle-price">Shop now</span>
           </a>
-          <a class="zazzle-card zazzle-cta" href="https://www.zazzle.com/store/kartoonify" target="_blank" rel="noopener sponsored">
+          <a data-tilt class="zazzle-card zazzle-cta" href="https://www.zazzle.com/store/kartoonify" target="_blank" rel="noopener sponsored">
+            <span class="zazzle-cta-icon" aria-hidden="true">&#128082;</span>
             <span class="zazzle-cta-text">See <b>all</b> Kartoonify products</span>
             <span class="zazzle-cta-arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -369,9 +372,7 @@
     <!-- Privacy -->
     <section class="session privacy" id="privacy">
       <div class="container privacy-inner">
-        <div class="privacy-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg>
-        </div>
+        <div class="privacy-ico" aria-hidden="true">🔒</div>
         <div>
           <span class="kicker">Private by design</span>
           <h2>Your photos stay yours.</h2>
@@ -441,10 +442,10 @@
         <p>Kartoonify Lite is live <a class="cta-link" href="https://play.google.com/store/apps/details?id=com.pocketailabs.kartoonify.lite&hl=en_US" rel="noopener">on Google Play</a> &mdash; turn your photos into cartoon avatars instantly, 100% on-device, no account. Full AI runs offline &mdash; no uploads, no server. The full <b>Kartoonify</b> comes soon with every preset, custom prompts, and no ads.</p>
         <div class="store-buttons">
           <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.pocketailabs.kartoonify.lite&hl=en_US" rel="noopener" aria-label="Get Kartoonify Lite on Google Play">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Google Play</span>
+            <span aria-hidden="true">&#9743;</span><span>Google Play</span>
           </a>
           <span class="store-btn disabled" aria-label="Kartoonify Lite coming soon to the Apple App Store">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.701"/></svg><span>App Store</span>
+            <span aria-hidden="true">&#128225;</span><span>App Store</span>
           </span>
         </div>
       </div>
@@ -456,7 +457,7 @@
       <div class="footer-brand">
         <a href="../index.html" class="brand-name">Pocket <b>AI</b> Labs</a>
         <p>Kartoonify turns photos into AI cartoon avatars &mdash; powered by Stable Diffusion, 100% on-device, private, and offline.</p>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.pocketailabs.kartoonify.lite&hl=en_US" rel="noopener" aria-label="Get Kartoonify Lite on Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Get Kartoonify Lite</span></a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.pocketailabs.kartoonify.lite&hl=en_US" rel="noopener" aria-label="Get Kartoonify Lite on Google Play"><span aria-hidden="true">&#9743;</span><span>Get Kartoonify Lite</span></a>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <div>
@@ -489,6 +490,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
