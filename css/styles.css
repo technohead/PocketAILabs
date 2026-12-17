@@ -248,7 +248,7 @@ img { max-width: 100%; display: block; }
 .card p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; margin-top: auto; position: relative; z-index: 1; }
 
 /* ---------- App lineup cards ---------- */
-.app-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; align-items: stretch; }
+.app-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; align-items: stretch; }
 .app-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
   display: flex; flex-direction: column; height: 100%; position: relative;
@@ -321,6 +321,7 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 720px) {
   .main-nav, .site-header .btn { display: none; }
+  .app-cards { grid-template-columns: 1fr; }
   .nav-toggle { display: flex; }
   .main-nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 1.3rem 5%; gap: 1.2rem; align-items: flex-start; }
   .main-nav.open a::after { display: none; }

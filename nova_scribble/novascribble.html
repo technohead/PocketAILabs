@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NovaScribble — record meetings, lectures, interviews, and memos, then turn them into searchable transcripts, structured notes, and spoken briefings. Whisper and AI run on-device; your audio never leaves your phone." />
+  <meta property="og:site_name" content="Pocket AI Labs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NovaScribble — On-Device Recording, Transcription & AI Notes" />
+  <meta property="og:description" content="NovaScribble records meetings, lectures, interviews, and memos — and turns them into transcripts, structured notes, and briefings. Nothing ever leaves your phone." />
+  <meta property="og:image" content="../assets/social/og-index.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NovaScribble — On-Device Voice Notes & AI Transcription · Pocket AI Labs" />
+  <meta name="twitter:description" content="NovaScribble records meetings, lectures, interviews, and memos — and turns them into transcripts, notes, and briefings. All on-device." />
+  <meta name="twitter:image" content="../assets/social/og-index.svg" />
+  <meta name="theme-color" content="#05070f" />
+  <title>NovaScribble — On-Device Voice Recording, Transcription & AI Notes · Pocket AI Labs</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/social/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/social/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="novascribble.css?v=1" />
+</head>
+<body id="top">
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Pocket AI Labs home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none">
+            <path d="M23 52V12" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="35" cy="25" r="12.5" stroke="url(#g)" stroke-width="4" fill="none"/>
+            <circle cx="35" cy="25" r="4.2" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">Pocket <b>AI</b> Labs</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="#features">What it does</a>
+        <a href="#notes">Notes</a>
+        <a href="#ask">Ask &amp; brief</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="../nova_diary/nova-diary.html">Nova Diary</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill"><span class="pill-dot" aria-hidden="true"></span> By Pocket AI Labs · On-device AI</span>
+          <h1>Record your voice. <span class="grad-text">Nova takes the notes.</span></h1>
+          <p class="lede">
+            <strong>NovaScribble</strong> records meetings, lectures, interviews, and memos &mdash; then
+            on-device AI turns them into searchable transcripts, structured notes, and spoken briefings.
+            No account. No cloud. <b>Your audio never leaves your device.</b>
+          </p>
+          <div class="hero-cta">
+            <a href="#features" class="btn btn-primary">See what it does <span aria-hidden="true">&rarr;</span></a>
+            <a href="#how" class="btn btn-ghost">How it works</a>
+          </div>
+          <ul class="hero-points">
+            <li><b>On-device</b><span>Whisper runs locally</span></li>
+            <li><b>No account</b><span>Just you</span></li>
+            <li><b>Works offline</b><span>Anywhere, anytime</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="NovaScribble recording preview">
+          <figure class="rec-mock mock-card" data-tilt>
+            <div class="mock-bar">
+              <span class="rec-rec"><i aria-hidden="true"></i>REC</span>
+              <span class="rec-title mono">Meeting &mdash; Q3 planning</span>
+              <span class="rec-time mono">00:42:17</span>
+            </div>
+            <div class="rec-wave" aria-hidden="true">
+              <i style="--h:.3;--d:0s"></i><i style="--h:.55;--d:-.2s"></i><i style="--h:.4;--d:-.4s"></i><i style="--h:.75;--d:-.6s"></i><i style="--h:.5;--d:-.8s"></i><i style="--h:.9;--d:-1s"></i><i style="--h:.65;--d:0s"></i><i style="--h:.35;--d:-.2s"></i><i style="--h:.8;--d:-.4s"></i><i style="--h:.55;--d:-.6s"></i><i style="--h:.45;--d:-.8s"></i><i style="--h:.7;--d:-1s"></i><i style="--h:.6;--d:0s"></i><i style="--h:.3;--d:-.2s"></i><i style="--h:.85;--d:-.4s"></i><i style="--h:.5;--d:-.6s"></i><i style="--h:.7;--d:-.8s"></i><i style="--h:.4;--d:-1s"></i><i style="--h:.6;--d:0s"></i><i style="--h:.35;--d:-.2s"></i><i style="--h:.75;--d:-.4s"></i><i style="--h:.5;--d:-.6s"></i><i style="--h:.45;--d:-.8s"></i><i style="--h:.6;--d:-1s"></i>
+              <span class="rec-head"></span>
+            </div>
+            <div class="rec-ctl">
+              <span class="rec-btn">+ Marker</span>
+              <span class="rec-btn main">Pause</span>
+              <span class="rec-level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="rec-tr mono">
+              <p><span class="ts">00:41:02</span>&hellip;ship the beta on the 14th, and Maya owns the vendor follow-up.</p>
+              <p><span class="ts">00:41:35</span>Next up &mdash; the pricing review before the release cut.</p>
+              <p class="live"><span class="ts">00:42:17</span>so what I hear is, we agree on<span class="caret"></span></p>
+            </div>
+            <div class="mock-foot mono">
+              <span>WHISPER &middot; ON-DEVICE</span>
+              <span><b>LIVE PREVIEW</b></span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- What NovaScribble can do -->
+    <section class="session" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">What NovaScribble can do</span>
+          <h2>From spoken word to structured notes.</h2>
+          <p class="section-sub">Recording, transcription, notes, questions, and briefings &mdash; every step runs on your phone.</p>
+        </div>
+        <div class="feature-grid">
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#127897;&#65039;</span>
+            <h3>One-tap recording</h3>
+            <p>Start instantly and keep recording in the background or with the screen off. Pause, resume, and drop timestamp markers at the moments that matter &mdash; with a live level meter and lock-screen controls. Import existing audio files too.</p>
+          </article>
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#128220;</span>
+            <h3>Accurate transcription, on your phone</h3>
+            <p>Whisper runs fully on-device. Watch a live preview while you record, get a timestamped transcript, tap any word to seek the audio to that moment, and choose the quality that fits. English plus a curated set of languages.</p>
+          </article>
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#128221;</span>
+            <h3>AI notes that write themselves</h3>
+            <p>Automatic structured notes: title, key points, decisions, action items, and open questions. Templates for meetings, lectures, interviews, and memos &mdash; then check off action items and resolve due dates.</p>
+          </article>
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#128172;</span>
+            <h3>Ask this recording</h3>
+            <p>Ask questions and get answers scoped to a single transcript. It runs on an isolated local model &mdash; nothing feeds a chat history or a server.</p>
+          </article>
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#128266;</span>
+            <h3>Brief me &mdash; read it aloud</h3>
+            <p>Listen to your notes in a natural voice with adjustable speed. Sentence-level highlighting follows along as it speaks.</p>
+          </article>
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#128450;&#65039;</span>
+            <h3>A library that stays yours</h3>
+            <p>Full-text search across recordings, transcripts, and notes. Folders, tags, favorites, rename, and delete &mdash; and export to TXT, Markdown, PDF, JSON, or CSV via the system share sheet.</p>
+          </article>
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#128230;</span>
+            <h3>Staged setup</h3>
+            <p>Start transcribing after one small download (~100&nbsp;MB). Add AI notes and read-aloud voices later &mdash; the app adapts to your device&rsquo;s memory and stays fast on modest hardware.</p>
+          </article>
+          <article data-tilt class="feature-card">
+            <span class="feature-emoji" aria-hidden="true">&#128274;</span>
+            <h3>Privacy by design</h3>
+            <p>No account, no sign-in, no servers. The only network traffic is optional AI model downloads and content-free analytics &mdash; never your audio or transcripts. Optional encryption and lock keep prying eyes out.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI notes -->
+    <section class="session" id="notes">
+      <div class="container">
+        <div class="companion-grid">
+          <div class="companion-copy">
+            <span class="kicker">AI notes</span>
+            <h2>The note-taker you never have to be.</h2>
+            <p class="section-sub">
+              When the recording ends, NovaScribble drafts the note: a title, key points, decisions,
+              action items with due dates, and open questions &mdash; shaped by the template you pick.
+            </p>
+            <ul class="companion-list">
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Four templates</b> &mdash; meeting, lecture, interview, or memo; the structure follows the template.</span></li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Action items become checklists</b> &mdash; check them off and resolve due dates right in the note.</span></li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Generated on-device</b> &mdash; the note is drafted from the transcript by a local model. Nothing is sent anywhere.</span></li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Yours to shape</b> &mdash; rename, re-tag, favorite, or delete any note; the library is yours.</span></li>
+            </ul>
+          </div>
+          <div class="mock-card" data-tilt aria-label="Illustration of auto-generated meeting notes">
+            <div class="mock-bar">
+              <span class="bar-title mono">AI notes</span>
+              <span class="chip-row">
+                <span class="chip on">Meeting</span>
+                <span class="chip">Lecture</span>
+                <span class="chip">Interview</span>
+                <span class="chip">Memo</span>
+              </span>
+            </div>
+            <div class="notes-body">
+              <h4>Q3 planning &mdash; beta scope</h4>
+              <div class="notes-k">Key points</div>
+              <p>Beta cut lands the 14th; vendor pricing is still open; the demo audience is the design review.</p>
+              <div class="notes-k">Decisions</div>
+              <p>Ship beta on the 14th &middot; Maya owns the vendor follow-up.</p>
+              <div class="notes-k">Action items</div>
+              <ul class="notes-todo">
+                <li class="done">Reserve the demo room</li>
+                <li>Maya: vendor pricing &mdash; due Fri</li>
+                <li>Draft release notes</li>
+              </ul>
+              <div class="notes-k">Open questions</div>
+              <p>Do we cut feature X for the 14th?</p>
+            </div>
+            <div class="mock-foot mono">
+              <span>DRAFTED ON-DEVICE</span>
+              <span><b>0 B UPLOADED</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ask & brief -->
+    <section class="session dark" id="ask">
+      <div class="container">
+        <div class="companion-grid">
+          <div class="companion-copy">
+            <span class="kicker">Ask &amp; brief</span>
+            <h2>Ask it questions. Or just listen.</h2>
+            <p class="section-sub">
+              Questions are answered from a single transcript, in an isolated local session &mdash; and when
+              you&rsquo;d rather not read, Brief me reads your notes aloud while the sentences highlight.
+            </p>
+            <ul class="companion-list">
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Scoped answers</b> &mdash; ask about the recording in front of you, not the world.</span></li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Isolated session</b> &mdash; nothing you ask feeds a chat history or a server.</span></li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Natural read-aloud</b> &mdash; a natural voice reads your notes at a speed you pick.</span></li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span><span><b>Highlighting follows</b> &mdash; sentence-level highlighting tracks the voice as it speaks.</span></li>
+            </ul>
+          </div>
+          <div class="mock-card" data-tilt aria-label="Illustration of asking a recording and hearing the brief">
+            <div class="mock-bar">
+              <span class="bar-title mono">Ask &amp; brief</span>
+              <span class="chip on">Isolated session</span>
+            </div>
+            <div class="ask-body">
+              <div class="ask-q">
+                <span class="ask-who mono">You</span><br />
+                What did Maya commit to?
+              </div>
+              <div class="ask-a">
+                <span class="ask-who mono">Nova</span><br />
+                Maya owns the vendor pricing follow-up and will report back before Friday&rsquo;s review.
+              </div>
+              <div class="ask-scope mono">SCOPED: MEETING &mdash; Q3 PLANNING &middot; TRANSCRIPT ONLY</div>
+              <div class="brief">
+                <span class="brief-play" aria-hidden="true">&#9654;</span>
+                <p class="brief-line">Ship the beta on the <mark>14th</mark>, and Maya owns the vendor follow-up.</p>
+                <span class="brief-rate mono">1.25&times;</span>
+              </div>
+            </div>
+            <div class="mock-foot mono">
+              <span>BRIEF ME &middot; READ ALOUD</span>
+              <span><b>0 B UPLOADED</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="session" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2>From download to brief in four steps.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-n">01</span>
+            <div>
+              <h3>Set up once</h3>
+              <p>Download the transcription model &mdash; about 100&nbsp;MB &mdash; and start recording. The app checks your device&rsquo;s memory, adapts to it, and stays fast on modest hardware. AI notes and read-aloud voices download later, only when you add them.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n">02</span>
+            <div>
+              <h3>Record anything</h3>
+              <p>Meetings, lectures, interviews, memos. Record in the background or with the screen off, pause and resume, drop timestamp markers, and control it from the lock screen &mdash; or import audio you already have.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n">03</span>
+            <div>
+              <h3>Transcribe on-device</h3>
+              <p>Whisper turns audio into a timestamped transcript, with a live preview while you record. Tap any word to jump the audio to that moment. Long recordings are handled automatically.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n">04</span>
+            <div>
+              <h3>Notes, answers, briefings</h3>
+              <p>Structured notes write themselves; ask scoped questions about the recording; or press play and let a natural voice read the brief while the sentences highlight.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="session privacy" id="privacy">
+      <div class="container privacy-inner">
+        <div class="privacy-ico" aria-hidden="true">&#128274;</div>
+        <div>
+          <span class="kicker">Private by design</span>
+          <h2>Your audio never leaves your device.</h2>
+          <p>
+            NovaScribble was built around one rule: <em>everything happens on your phone.</em>
+            Recording, transcription, notes, questions, and read-aloud all run on-device. There is no
+            account, no sign-in, and no server &mdash; the only network traffic is optional AI model
+            downloads and content-free analytics, never your audio or transcripts. Optional encryption
+            and an app lock keep prying eyes out, and auto-delete can clear recordings on a schedule.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="session faq" id="faq">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="kicker">FAQ</span>
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>When does NovaScribble launch?</summary>
+            <p>NovaScribble is in development and not yet available on the app stores. We&rsquo;ll share updates here the moment it&rsquo;s ready to download for iOS and Android.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much will NovaScribble cost?</summary>
+            <p>Details aren&rsquo;t final yet, but NovaScribble follows the Pocket AI Labs promise: no accounts and no data to sell. A free tier is expected to lead the way, with an optional premium upgrade on top. We&rsquo;ll confirm pricing when it launches.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much download space does it need?</summary>
+            <p>Transcription starts after one small download &mdash; about 100&nbsp;MB. If you need more accuracy, pick a higher-quality model in Settings (transcription quality trades size for accuracy). AI notes and read-aloud voices download later, only when you add them.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which languages are supported?</summary>
+            <p>English plus a curated set of languages. The transcription-quality setting lets you trade download size for accuracy, and the app adapts to your device&rsquo;s memory so modest hardware stays fast.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can it handle long recordings?</summary>
+            <p>Yes &mdash; long recordings are transcribed automatically, in planned windows with timestamps stitched back together. You can also import existing audio files from your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is my audio private?</summary>
+            <p>Yes. Recording, transcription, notes, questions, and read-aloud all run on your phone. The only network traffic is optional AI model downloads and content-free analytics &mdash; never your audio or transcripts. Optional encryption, an app lock, and auto-delete add more layers when you want them.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is Nova?</summary>
+            <p>Nova is the name Pocket AI Labs gives to the on-device AI agent inside its apps. The same Nova that keeps entries private in Nova Diary now takes notes, answers questions, and reads briefings in NovaScribble &mdash; always running on your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does NovaScribble work offline?</summary>
+            <p>Absolutely. After the one-time model download, everything &mdash; recording, transcription, notes, questions, and read-aloud &mdash; runs on your device, with no signal required.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand-name">Pocket <b>AI</b> Labs</a>
+        <p>NovaScribble records meetings, lectures, interviews, and memos &mdash; and turns them into searchable transcripts, structured notes, and spoken briefings. All on-device.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h4>NovaScribble</h4>
+          <a href="#features">What it does</a>
+          <a href="#notes">Notes</a>
+          <a href="#ask">Ask &amp; brief</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Apps</h4>
+          <a href="../kartoonify/kartoonify.html">Kartoonify</a>
+          <a href="../nova_diary/nova-diary.html">Nova Diary</a>
+          <a href="novascribble.html">NovaScribble</a>
+          <a href="../smartreceipts.html">SmartReceipts</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="../index.html">Pocket AI Labs</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Pocket AI Labs. All rights reserved.</p>
+      <p class="footer-note">NovaScribble &mdash; made on-device.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>
