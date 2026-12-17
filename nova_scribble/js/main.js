@@ -1,4 +1,4 @@
-/* Pocket AI Labs — NovaScribble interactive layer */
+/* Pocket AI Labs — Nova Scribble interactive layer */
 
 // Spotlight
 (function () {
