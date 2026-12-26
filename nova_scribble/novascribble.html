@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nova Scribble — record meetings, lectures, interviews, and memos, then turn them into searchable transcripts, structured notes, and spoken briefings. Whisper and AI run on-device; your audio never leaves your phone." />
+  <meta name="description" content="Nova Scribble — record meetings, lectures, interviews, and memos, then turn them into searchable transcripts with speaker labels, structured notes, and spoken briefings. Whisper and AI run on-device; your audio never leaves your phone." />
   <meta property="og:site_name" content="Pocket AI Labs" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nova Scribble — On-Device Recording, Transcription & AI Notes" />
-  <meta property="og:description" content="Nova Scribble records meetings, lectures, interviews, and memos — and turns them into transcripts, structured notes, and briefings. Nothing ever leaves your phone." />
+  <meta property="og:description" content="Nova Scribble records meetings, lectures, interviews, and memos — and turns them into transcripts with speaker labels, structured notes, and briefings. Nothing ever leaves your phone." />
   <meta property="og:image" content="../assets/social/og-index.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Nova Scribble — On-Device Voice Notes & AI Transcription · Pocket AI Labs" />
-  <meta name="twitter:description" content="Nova Scribble records meetings, lectures, interviews, and memos — and turns them into transcripts, notes, and briefings. All on-device." />
+  <meta name="twitter:description" content="Nova Scribble records meetings, lectures, interviews, and memos — and turns them into transcripts with speaker labels, notes, and briefings. All on-device." />
   <meta name="twitter:image" content="../assets/social/og-index.svg" />
   <meta name="theme-color" content="#05070f" />
   <title>Nova Scribble — On-Device Voice Recording, Transcription & AI Notes · Pocket AI Labs</title>
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="novascribble.css?v=1" />
+  <link rel="stylesheet" href="novascribble.css?v=2" />
 </head>
 <body id="top">
   <div class="ambient" aria-hidden="true"></div>
@@ -84,6 +84,7 @@
             <li><b>On-device</b><span>Whisper runs locally</span></li>
             <li><b>No account</b><span>Just you</span></li>
             <li><b>Works offline</b><span>Anywhere, anytime</span></li>
+            <li><b>Speaker memory</b><span>Voices remembered across recordings</span></li>
           </ul>
         </div>
 
@@ -129,12 +130,12 @@
           <article data-tilt class="feature-card">
             <span class="feature-emoji" aria-hidden="true">&#127897;&#65039;</span>
             <h3>One-tap recording</h3>
-            <p>Start instantly and keep recording in the background or with the screen off. Pause, resume, and drop timestamp markers at the moments that matter &mdash; with a live level meter and lock-screen controls. Import existing audio files too.</p>
+            <p>Start instantly and keep recording in the background or with the screen off. Pause, resume, and drop timestamp markers at the moments that matter &mdash; with a live level meter and lock-screen controls. Quick-capture from the lock screen, Siri, Shortcuts, the Action Button, the home-screen widget, and the launcher or Quick Settings &mdash; or import audio you already have.</p>
           </article>
           <article data-tilt class="feature-card">
             <span class="feature-emoji" aria-hidden="true">&#128220;</span>
             <h3>Accurate transcription, on your phone</h3>
-            <p>Whisper runs fully on-device. Watch a live preview while you record, get a timestamped transcript, tap any word to seek the audio to that moment, and choose the quality that fits. English plus a curated set of languages.</p>
+            <p>Whisper runs fully on-device. Watch a live preview while you record, get a timestamped transcript, tap any word to seek the audio to that moment, and choose the quality that fits. Speaker labels tell you who said what &mdash; and voiceprints remember voices across recordings, so &ldquo;Maya&rdquo; stays &ldquo;Maya&rdquo;. English plus a curated set of languages.</p>
           </article>
           <article data-tilt class="feature-card">
             <span class="feature-emoji" aria-hidden="true">&#128221;</span>
@@ -144,7 +145,7 @@
           <article data-tilt class="feature-card">
             <span class="feature-emoji" aria-hidden="true">&#128172;</span>
             <h3>Ask this recording</h3>
-            <p>Ask questions and get answers scoped to a single transcript. It runs on an isolated local model &mdash; nothing feeds a chat history or a server.</p>
+            <p>Ask questions and get answers scoped to a single transcript. Or ask across your whole library &mdash; semantic search finds the passages, with cited timestamps that open the source. Everything runs on isolated local models.</p>
           </article>
           <article data-tilt class="feature-card">
             <span class="feature-emoji" aria-hidden="true">&#128266;</span>
@@ -164,7 +165,7 @@
           <article data-tilt class="feature-card">
             <span class="feature-emoji" aria-hidden="true">&#128274;</span>
             <h3>Privacy by design</h3>
-            <p>No account, no sign-in, no servers. The only network traffic is optional AI model downloads and content-free analytics &mdash; never your audio or transcripts. Optional encryption and lock keep prying eyes out.</p>
+            <p>No account, no sign-in, no servers. The only network traffic is optional AI model downloads and content-free analytics &mdash; never your audio or transcripts. Optional AES-256-GCM encryption at rest, an app lock, and auto-delete keep prying eyes out.</p>
           </article>
         </div>
       </div>
@@ -296,14 +297,14 @@
             <span class="step-n">03</span>
             <div>
               <h3>Transcribe on-device</h3>
-              <p>Whisper turns audio into a timestamped transcript, with a live preview while you record. Tap any word to jump the audio to that moment. Long recordings are handled automatically.</p>
+              <p>Whisper turns audio into a timestamped transcript, with a live preview while you record. Tap any word to jump the audio to that moment. Long recordings are handled automatically &mdash; and speaker detection labels who said what, with voiceprints remembered across recordings.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-n">04</span>
             <div>
               <h3>Notes, answers, briefings</h3>
-              <p>Structured notes write themselves; ask scoped questions about the recording; or press play and let a natural voice read the brief while the sentences highlight.</p>
+              <p>Structured notes write themselves; ask scoped questions about the recording &mdash; or across your whole library, with cited passages; or press play and let a natural voice read the brief while the sentences highlight.</p>
             </div>
           </li>
         </ol>
@@ -321,8 +322,9 @@
             Nova Scribble was built around one rule: <em>everything happens on your phone.</em>
             Recording, transcription, notes, questions, and read-aloud all run on-device. There is no
             account, no sign-in, and no server &mdash; the only network traffic is optional AI model
-            downloads and content-free analytics, never your audio or transcripts. Optional encryption
-            and an app lock keep prying eyes out, and auto-delete can clear recordings on a schedule.
+            downloads and content-free analytics, never your audio or transcripts. Turn on AES-256-GCM
+            encryption and your transcripts, notes, and speaker names are unreadable on a seized or
+            borrowed device &mdash; with an app lock, auto-delete, and voiceprints stored locally only.
           </p>
         </div>
       </div>
@@ -341,8 +343,16 @@
             <p>Nova Scribble is in development and not yet available on the app stores. We&rsquo;ll share updates here the moment it&rsquo;s ready to download for iOS and Android.</p>
           </details>
           <details class="faq-item">
+            <summary>How do I start recording fast?</summary>
+            <p>Quick-capture entry points on every platform: Siri and Shortcuts, the iOS Action Button and Control Center/lock-screen buttons, a home-screen widget, the Android launcher shortcut and Quick Settings tile &mdash; plus the lock-screen controls for an in-flight recording.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it remember who&rsquo;s speaking?</summary>
+            <p>Yes. Speaker labels tell you who said what in each recording, and when you name a voice the app stores a voiceprint of it &mdash; a local embedding, never uploaded &mdash; so that person is labeled &ldquo;Maya&rdquo; across every future recording, not just &ldquo;Speaker 1&rdquo;.</p>
+          </details>
+          <details class="faq-item">
             <summary>How much will Nova Scribble cost?</summary>
-            <p>Details aren&rsquo;t final yet, but Nova Scribble follows the Pocket AI Labs promise: no accounts and no data to sell. A free tier is expected to lead the way, with an optional premium upgrade on top. We&rsquo;ll confirm pricing when it launches.</p>
+            <p>Everyone gets a 7-day full-access trial from first launch. After that, AI notes, Ask, Brief me, speaker identification, and premium exports are a one-time $19.99 unlock &mdash; no subscription, no account, no data to sell. Free recording, transcription, library, search, and plain export stay free forever.</p>
           </details>
           <details class="faq-item">
             <summary>How much download space does it need?</summary>
@@ -409,6 +419,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=1"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
