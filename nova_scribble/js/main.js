@@ -50,7 +50,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // Scroll reveal
 const revealTargets = document.querySelectorAll(
-  ".section-head, .feature-card, .step, .companion-copy, .hero-visual, .hero-cta, .hero-points, .session, .mock-card"
+  ".section-head, .feature-card, .step, .companion-copy, .hero-visual, .hero-cta, .hero-points, .session, .mock-card, .shot"
 );
 revealTargets.forEach((el) => el.classList.add("reveal"));
 const io = IntersectionObserver || class { constructor(cb){ this.cb = cb; } observe(el){ setTimeout(() => el.classList.add("in"), 200); } unobserve(){} };
@@ -195,5 +195,22 @@ revealTargets.forEach((el) => observer.observe(el));
       if (raf != null) { cancelAnimationFrame(raf); raf = null; }
       el.style.transform = "";
     });
+  });
+})();
+// Screenshot slots: fall back to a labeled placeholder when the real
+// capture hasn't landed yet (the shots are captured elsewhere).
+(function () {
+  document.querySelectorAll(".shot-frame img").forEach(function (img) {
+    function markPending() {
+      var frame = img.parentElement;
+      if (!frame || frame.classList.contains("shot-frame--pending")) return;
+      frame.classList.add("shot-frame--pending");
+      var label = document.createElement("span");
+      label.className = "shot-pending";
+      label.textContent = "Screenshot pending";
+      frame.appendChild(label);
+    }
+    if (img.complete && img.naturalWidth === 0) markPending();
+    img.addEventListener("error", markPending);
   });
 })();
