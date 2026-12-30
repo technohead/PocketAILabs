@@ -150,15 +150,15 @@
           <tbody>
             <tr><td>Photos you capture or import</td><td>Input to the cartoonification pipeline</td><td>Your device only</td></tr>
             <tr><td>Camera frames</td><td>Live preview and capture</td><td>Memory on your device; discarded after use</td></tr>
-            <tr><td>Face positions (where faces are in a picture)</td><td>Keeping faces recognizable and, if you turn it on, sharpening facial details</td><td>Memory on your device; discarded after processing. A temporary copy of the picture is made for face detection and deleted right afterwards</td></tr>
+            <tr><td>Face positions (where faces are in a picture)</td><td>Keeping faces recognizable and, if you turn it on, sharpening facial details</td><td>Memory on your device; discarded after processing. The App also keeps a copy of the last picture it checked for faces, which may be your original photo, in its storage on your device until the next one replaces it or you uninstall the App</td></tr>
             <tr><td>Generated / enhanced images</td><td>The result you preview and optionally save</td><td>Your device; saved to your photo library only if you choose. A temporary copy is stored online only if you agree to it for a print order</td></tr>
             <tr><td>History of recent pictures: the original photo, the result, and the settings used, including any custom prompt</td><td>Letting you look at, share, or edit earlier pictures again</td><td>App storage on your device, until you delete them or newer ones replace them. On iPhone and iPad, your own device backups may include it</td></tr>
             <tr><td>App settings and preferences</td><td>Remembering your choices between sessions</td><td>Local device storage</td></tr>
             <tr><td>Downloaded AI model files</td><td>Running generation on-device</td><td>Local app storage on your device</td></tr>
           </tbody>
         </table></div>
-        <p><strong>Device backups.</strong> The App's history is stored with its other data on your device. If you back up your iPhone or iPad, for example with iCloud Backup, the backup may include that history. Apple or your computer holds that backup, and we cannot access it. On Android, the App leaves its history out of Android's backups and device transfers.</p>
-        <p>Face-related data is used <strong>solely</strong> to perform the on-device operation you requested. It is held only while it is being processed, and is not written to a face database, not used to identify you, and not transmitted anywhere.</p>
+        <p><strong>Device backups.</strong> The App's history is stored with its other data on your device. If you back up your iPhone or iPad, for example with iCloud Backup, the backup may include that history and the last picture checked for faces. Apple or your computer holds that backup, and we cannot access it. On Android, the App leaves both out of Android's backups and device transfers.</p>
+        <p>Face-related data is used <strong>solely</strong> to perform the on-device operation you requested. Face positions are held only while a picture is being processed. Face-related data is not written to a face database, not used to identify you, and not transmitted anywhere.</p>
 
         <h2>4. Information We <strong>Do</strong> Collect (Analytics and Diagnostics)</h2>
         <p>The App collects a limited amount of non-image usage and reliability data. This is the only data that leaves your device automatically as a result of our code — the only other transmissions are ones you initiate yourself, such as sharing an image or consenting to a print-order upload (see Section 5.2).</p>
@@ -259,7 +259,7 @@
 
         <h2>8. Data Retention</h2>
         <ul>
-          <li><strong>Your images and face data:</strong> retained only on your device, for as long as you keep them, except for print uploads. The App's history keeps a limited number of recent pictures and removes older ones automatically. You can delete them yourself at any time. We cannot delete, recover, or restore images on your device or in your own device backups.</li>
+          <li><strong>Your images and face data:</strong> retained only on your device, for as long as you keep them, except for print uploads. The App's history keeps a limited number of recent pictures and removes older ones automatically. You can delete them yourself at any time. Deleting them does not remove the separate copy of the last picture checked for faces; the next picture replaces that copy, and uninstalling the App removes it. We cannot delete, recover, or restore images on your device or in your own device backups.</li>
           <li><strong>Print uploads:</strong> our copy of a generated image you agreed to upload is deleted automatically, usually within 2 days (see Section 5.2).</li>
           <li><strong>Analytics data:</strong> retained by Firebase Analytics according to our configured retention setting (default: <strong>14 months</strong>), after which it is deleted or aggregated.</li>
           <li><strong>Crash reports:</strong> retained by Crashlytics for approximately <strong>90 days</strong> for open issues, per Google's standard retention.</li>
@@ -285,7 +285,7 @@
         <p>The App detects where faces are in a picture so that it can keep them recognizable and, if you turn on face enhancement, sharpen facial details. It does not swap faces, and it does not create face embeddings, faceprints, or face templates. We treat face data seriously:</p>
         <ul>
           <li><strong>All of this runs on your device.</strong> Face positions are never transmitted to Pocket AI Labs or any third party. A generated image — which may contain a face — leaves your device only through an explicit action you take, such as sharing it or ordering a print (see Section 5.2).</li>
-          <li><strong>It is transient.</strong> Face positions are held in memory only while the picture is being processed. The temporary copy of the picture made for face detection is deleted right afterwards. We do not keep a face or biometric database.</li>
+          <li><strong>Face positions are transient.</strong> They are held in memory only while the picture is being processed. The App keeps a copy of the last picture it checked for faces on your device (see Section 3). We do not keep a face or biometric database.</li>
           <li><strong>It is not used to identify you.</strong> We do not match faces against any database, do not build face profiles, and do not use face data for authentication or recognition of individuals.</li>
           <li><strong>You are responsible for consent.</strong> If you process a photo containing another person, you are responsible for obtaining that person's consent as required by law in your jurisdiction.</li>
         </ul>
