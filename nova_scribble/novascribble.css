@@ -411,6 +411,9 @@ a { color: inherit; text-decoration: none; }
   .privacy-ico { font-size: 3.4rem; }
   .footer-inner { grid-template-columns: 1fr; }
 }
+@media (max-width: 620px) {
+  .footer-nav { flex-wrap: wrap; }
+}
 @media (max-width: 959px) {
   .main-nav { display: none; }
   .nav-toggle { display: flex; }

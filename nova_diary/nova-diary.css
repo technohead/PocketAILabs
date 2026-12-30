@@ -422,6 +422,7 @@ a { color: inherit; text-decoration: none; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
+  .footer-nav { flex-wrap: wrap; }
   .persona-grid { grid-template-columns: 1fr; }
   .persona-rules-grid { grid-template-columns: 1fr; }
 }

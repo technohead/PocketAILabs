@@ -320,6 +320,7 @@ img { max-width: 100%; display: block; }
   .footer-nav { justify-content: center; }
 }
 @media (max-width: 720px) {
+  .footer-nav { flex-wrap: wrap; }
   .main-nav, .site-header .btn { display: none; }
   .app-cards { grid-template-columns: 1fr; }
   .nav-toggle { display: flex; }
