@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=12" />
+  <link rel="stylesheet" href="../css/styles.css?v=13" />
   <style>
     /* Terms of Service — additive styles over the shared dark theme */
     .tos { padding: clamp(2.5rem, 6vw, 5rem) 0; }
@@ -53,6 +53,15 @@
       color: var(--cyan); font-weight: 500; font-size: 0.92rem;
     }
     .tos-back:hover { text-decoration: underline; }
+    .tos h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; color: var(--text); }
+    .tos h4 { font-size: 0.98rem; margin: 1.2rem 0 0.4rem; color: var(--text); }
+    .tos ol { margin: 0 0 1rem 1.4rem; color: var(--text-dim); list-style: decimal; }
+    .tos a { overflow-wrap: anywhere; }
+    .legal-table { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: 12px; }
+    .legal-table table { width: 100%; min-width: 600px; border-collapse: collapse; }
+    .legal-table th, .legal-table td { padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; font-size: 0.92rem; border-bottom: 1px solid var(--border); color: var(--text-dim); }
+    .legal-table th { background: var(--surface); color: var(--text); font-weight: 600; }
+    .legal-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -96,57 +105,61 @@
         <div class="tos-head">
           <span class="kicker">Legal</span>
           <h1>Terms of Service for <span class="tos-app">Kartoonify</span></h1>
-          <p class="tos-meta">Last updated: September 4, 2026</p>
+          <p class="tos-meta">Last updated: December 30, 2026</p>
         </div>
-
         <p>These Terms of Service ("<strong>Terms</strong>") govern your access to and use of the <strong>Kartoonify</strong> mobile application for iOS and Android (the "<strong>App</strong>"), provided by <strong>Pocket AI Labs</strong> ("<strong>Pocket AI Labs</strong>", "<strong>we</strong>", "<strong>us</strong>", or "<strong>our</strong>").</p>
-
         <p>By downloading, installing, accessing, or using the App, you ("<strong>you</strong>" or "<strong>User</strong>") acknowledge that you have read, understood, and agree to be bound by these Terms. <strong>If you do not agree to these Terms, do not install or use the App.</strong> If you have already installed it, uninstall it and stop using it.</p>
 
         <h2>1. Summary (Plain-Language Highlights)</h2>
         <p>This summary is for convenience only and is <strong>not legally binding</strong>. If it conflicts with the rest of these Terms, the rest of these Terms control.</p>
-        <div class="plain-highlight">
-          <ul>
-            <li><strong>All image processing happens on your device.</strong> Pocket AI Labs does <strong>not</strong> upload, transmit, receive, store, or otherwise send your source images, camera frames, face data, or generated images off your device for processing. There is no server-side image pipeline.</li>
-            <li><strong>We do collect basic analytics and crash data.</strong> The App collects limited, non-image usage analytics and crash diagnostics (see Section 4). This data does <strong>not</strong> include your photos.</li>
-            <li><strong>You own your images, and you are responsible for them.</strong> You are solely responsible for the photos you capture or import, the results you generate, and anything you choose to save, export, or share.</li>
-            <li><strong>Sharing is your decision and your risk.</strong> Once an image leaves the App — via the share sheet, saving to your photo library, messaging apps, social networks, or any other means — Pocket AI Labs has no control over it and <strong>accepts no responsibility for it</strong>, including any loss, exposure, misuse, or distribution of that image.</li>
-            <li><strong>No warranties, no liability.</strong> The App is provided "as is". To the maximum extent permitted by law, Pocket AI Labs is not liable for any loss or damage arising from your use of the App.</li>
-            <li><strong>You accept all responsibility for using the App.</strong> If you choose to use the App, you assume all risk and all responsibility associated with that use.</li>
-          </ul>
-        </div>
+        <ul>
+          <li><strong>All image processing happens on your device.</strong> Pocket AI Labs does <strong>not</strong> upload, transmit, receive, store, or otherwise send your source images, camera frames, face data, or generated images off your device for processing. If you order an optional print product and agree to the upload, a temporary copy of the generated image is stored online (see Section 3.2).</li>
+          <li><strong>We do collect basic analytics and crash data.</strong> The App collects limited, non-image usage analytics and crash diagnostics (see Section 4). This data does <strong>not</strong> include your photos.</li>
+          <li><strong>You own your images, and you are responsible for them.</strong> You are solely responsible for the photos you capture or import, the results you generate, and anything you choose to save, export, or share.</li>
+          <li><strong>Sharing is your decision and your risk.</strong> Once an image leaves the App — via the share sheet, saving to your photo library, messaging apps, social networks, or any other means — Pocket AI Labs has no control over it and <strong>accepts no responsibility for it</strong>, including any loss, exposure, misuse, or distribution of that image.</li>
+          <li><strong>No warranties, no liability.</strong> The App is provided "as is". To the maximum extent permitted by law, Pocket AI Labs is not liable for any loss or damage arising from your use of the App.</li>
+          <li><strong>You accept all responsibility for using the App.</strong> If you choose to use the App, you assume all risk and all responsibility associated with that use.</li>
+        </ul>
 
         <h2>2. Eligibility</h2>
+
         <h3>2.1 Age and Capacity</h3>
         <p>You must be at least the age of majority in your jurisdiction, or at least 13 years old with the consent and supervision of a parent or legal guardian where permitted by applicable law and by the rules of the app store from which you obtained the App. By using the App, you represent that you meet these requirements and have the legal capacity to agree to these Terms.</p>
+
         <h3>2.2 No Account Required</h3>
         <p>The App does not require you to create an account, register, or provide personal information to Pocket AI Labs in order to use it. Your settings and preferences are stored locally on your device.</p>
 
         <h2>3. Nature of the Service — On-Device Processing</h2>
+
         <h3>3.1 All Image Processing Is Local</h3>
         <p>Kartoonify performs <strong>all</strong> image processing on your device. This includes, without limitation:</p>
         <ul>
           <li>Camera capture and photo library import;</li>
           <li>Image preprocessing, resizing, and enhancement;</li>
-          <li>Face detection, face alignment, face embedding, and face swap operations;</li>
+          <li>Face detection, face preservation, and face enhancement;</li>
           <li>Low-light correction, super-resolution, and other enhancement steps;</li>
           <li>Style transfer and cartoon/anime generation using on-device AI models;</li>
           <li>Rendering, previewing, and saving of results.</li>
         </ul>
         <p>All AI models used for these operations are bundled with the App or stored on your device, and inference runs on your device's own CPU, GPU, or neural processing hardware.</p>
-        <h3>3.2 We Do Not Send Your Images Anywhere</h3>
-        <p><strong>Pocket AI Labs does not send your source images, intermediate images, generated images, face data, or biometric-derived data off your device</strong> for processing or for any other purpose. We do not operate any cloud image-processing service, and we have no ability to access, view, or recover the images you process in the App.</p>
+
+        <h3>3.2 Your Images Stay on Your Device Unless You Share or Print Them</h3>
+        <p><strong>Pocket AI Labs does not send your source images, intermediate images, generated images, face data, or biometric-derived data off your device, except for print orders as described below.</strong> We do not operate any cloud image-processing service, and we cannot access, view, or recover the images on your device.</p>
+        <p><strong>Print orders.</strong> If you choose a print product and agree to the upload, the App uploads a copy of the generated image to Pocket AI Labs' online storage, hosted by Google Firebase, so that Zazzle can add it to the product page. Anyone who has the copy's random web address can open it until it is deleted. Our copy is deleted automatically, usually within 2 days. Zazzle handles the image under its own terms. Our Privacy Policy describes this in more detail.</p>
+
         <h3>3.3 Limited Network Use</h3>
         <p>The App's network activity is limited to:</p>
         <ol>
           <li><strong>Analytics and crash reporting</strong> as described in Section 4 (no image content is transmitted);</li>
           <li><strong>App updates and purchases</strong> handled by the Apple App Store or Google Play, governed by those platforms' own terms;</li>
-          <li><strong>Any transmission you explicitly initiate yourself</strong>, such as sharing a result through the system share sheet to another app or service of your choosing (see Section 6).</li>
+          <li><strong>Any transmission you explicitly initiate yourself</strong>, such as sharing a result through the system share sheet to another app or service of your choosing (see Section 6), or agreeing to a print upload (see Section 3.2).</li>
         </ol>
+
         <h3>3.4 No Cloud, No Sync, No Backup</h3>
-        <p>The App does not provide cloud storage, synchronization, remote backup, or account-based recovery for your images. If an image of yours appears anywhere other than your device, it is because <strong>you</strong> placed it there — for example, by saving it to a cloud-synced photo library or sharing it with another app, service, or person.</p>
+        <p>Apart from the temporary print copy described in Section 3.2, the App does not provide cloud storage, synchronization, remote backup, or account-based recovery for your images. If an image of yours appears anywhere other than your device, it is because <strong>you</strong> placed it there — for example, by saving it to a cloud-synced photo library, sharing it with another app, service, or person, or agreeing to a print upload — or because your own device backup includes it. On iPhone and iPad, device backups such as iCloud Backup may include the App's history of recent pictures.</p>
 
         <h2>4. Analytics and Diagnostics</h2>
+
         <h3>4.1 What We Collect</h3>
         <p>The App collects <strong>basic analytics and crash diagnostics</strong> to help us understand app usage, measure reliability, and fix defects. This may include:</p>
         <ul>
@@ -156,32 +169,51 @@
           <li>Device and environment information such as device model, device performance tier, operating system version, app version, and locale;</li>
           <li>Crash reports, error messages, stack traces, and technical diagnostic data, including crashes of native components and background processing engines.</li>
         </ul>
+
         <h3>4.2 What We Do Not Collect</h3>
-        <p>Analytics and crash data <strong>do not include</strong> your photos, camera frames, generated images, face images, face embeddings, or the content of any image you process. We do not collect your name, email address, phone number, or contacts.</p>
+        <p>Analytics and crash data <strong>do not include</strong> your photos, camera frames, generated images, face data, or the content of any image you process. We do not collect your name, email address, phone number, or contacts.</p>
+
         <h3>4.3 Third-Party Analytics Providers</h3>
         <p>Analytics and crash reporting are provided using third-party services (including Google Firebase Analytics and Firebase Crashlytics). Data collected through these services is processed by the relevant provider under that provider's own terms and privacy policy. Your app store platform may also collect its own metrics independently of us.</p>
+
         <h3>4.4 Privacy Policy</h3>
         <p>Our collection and handling of analytics and diagnostic data is described more fully in our Privacy Policy, which is incorporated into these Terms by reference. Analytics and crash reporting operate as part of the App's normal functioning; the App does not provide an in-app setting to disable them. If you do not wish this data to be collected, do not use the App. Your device's operating-system privacy controls may allow you to limit some collection.</p>
 
         <h2>5. Your Images — Ownership and Responsibility</h2>
+
         <h3>5.1 You Own Your Content</h3>
         <p>You retain all right, title, and interest in the photos you capture or import, the images the App generates from them, and any derivatives of those images (collectively, "<strong>Your Content</strong>"). <strong>Pocket AI Labs claims no ownership over Your Content and acquires no licence to it.</strong></p>
+
         <h3>5.2 You Are Solely Responsible for Your Content</h3>
-        <p>Because all processing and storage occur on your device, <strong>you assume all responsibility</strong> for Your Content, including:</p>
+        <p>Because processing occurs on your device and you decide what leaves it, <strong>you assume all responsibility</strong> for Your Content, including:</p>
         <ul>
-          <li><strong>Rights and permissions.</strong> You must have all necessary rights, consents, and permissions for every photo you process — including the consent of every identifiable person appearing in it, and any rights required by copyright, publicity, or data-protection law. This is especially important for face swap and face-related features, which involve the likeness of real people and may involve biometric data regulated in your jurisdiction.</li>
+          <li><strong>Rights and permissions.</strong> You must have all necessary rights, consents, and permissions for every photo you process — including the consent of every identifiable person appearing in it, and any rights required by copyright, publicity, or data-protection law. This is especially important for face-related features, which involve the likeness of real people and may involve biometric data regulated in your jurisdiction.</li>
           <li><strong>Storage and backup.</strong> The App does not back up Your Content. You are responsible for maintaining your own backups.</li>
           <li><strong>Device security.</strong> You are responsible for securing your device with a passcode, biometric lock, and device encryption as appropriate.</li>
           <li><strong>Legal compliance.</strong> You are responsible for complying with all laws applicable to the images you create, store, and share.</li>
         </ul>
-        <h3>5.3 No Custody, No Recovery</h3>
-        <p>Pocket AI Labs never holds, hosts, or controls Your Content. Because Your Content exists only on your device (and wherever you have chosen to put it), <strong>loss of your device, deletion of the App, an operating system reset, storage corruption, or accidental deletion may result in permanent, unrecoverable loss of Your Content.</strong> Pocket AI Labs cannot recover it and is not responsible for any such loss.</p>
+
+        <h3>5.3 Intellectual Property — Source Material and Generated Output</h3>
+
+        <h4>5.3.1 Source Material</h4>
+        <p>You represent and warrant that you own or have a valid licence to every image, photograph, or other material you provide as input to the App (<strong>"Source Material"</strong>). This includes, without limitation, that you hold all necessary copyright, trademark, publicity, or other rights — or that you have obtained permission from the rights holder — to use that Source Material in the App and to have it processed by the AI models it contains. <strong>Pocket AI Labs does not verify the rights associated with any Source Material you provide.</strong></p>
+
+        <h4>5.3.2 Generated Content</h4>
+        <p>The App uses generative AI models to produce images from your Source Material (<strong>"Generated Content"</strong>). <strong>You are solely responsible for any Intellectual Property infringement, violation of publicity rights, or other legal claim arising from your use of or reliance on Generated Content.</strong> Pocket AI Labs makes no representation or warranty that Generated Content is free of infringing elements — including, without limitation, whether Generated Content is substantially similar to third-party artistic works, protects copyrighted compositions, or unlawfully incorporates trademarked characters, trade dress, or likenesses. You accept all responsibility for reviewing Generated Content before using, distributing, or monetising it.</p>
+
+        <h4>5.3.3 No IP Warranty from Pocket AI Labs</h4>
+        <p><strong>Pocket AI Labs provides the App and all AI models "as is" with respect to intellectual property. We make no warranty — express, implied, or statutory — that the App, any bundled model, or any output it produces is, will be, or can be guaranteed to be free of intellectual property infringement or conflict.</strong></p>
+
+        <h3>5.4 No Custody, No Recovery</h3>
+        <p>Pocket AI Labs does not hold or host Your Content, except for the temporary print copy described in Section 3.2, which is not a backup. Because Your Content otherwise exists only on your device (and wherever you have chosen to put it), <strong>loss of your device, deletion of the App, an operating system reset, storage corruption, or accidental deletion may result in permanent, unrecoverable loss of Your Content.</strong> Pocket AI Labs cannot recover it and is not responsible for any such loss.</p>
 
         <h2>6. Saving and Sharing — Your Sole Responsibility</h2>
+
         <h3>6.1 Sharing Features Are Provided for Your Convenience</h3>
         <p>The App includes features that let <strong>you</strong> save results to your device photo library or send them to other apps, people, or services using your device's share functionality.</p>
+
         <h3>6.2 Pocket AI Labs Accepts No Responsibility for Shared Images</h3>
-        <p><strong>Once an image leaves the App — by being saved to your photo library, exported, shared, messaged, posted, uploaded, or transmitted in any way — it is entirely outside Pocket AI Labs' control.</strong> To the maximum extent permitted by law, Pocket AI Labs accepts <strong>no responsibility and no liability whatsoever</strong> for:</p>
+        <p><strong>Once an image leaves the App — by being saved to your photo library, exported, shared, messaged, posted, uploaded, or transmitted in any way — it is entirely outside Pocket AI Labs' control, except for our temporary print copy while we store it (see Section 3.2).</strong> To the maximum extent permitted by law, Pocket AI Labs accepts <strong>no responsibility and no liability whatsoever</strong> for:</p>
         <ul>
           <li>Any loss, deletion, corruption, or unavailability of an image after it leaves the App;</li>
           <li>Any disclosure, interception, leak, or unauthorised access to a shared image;</li>
@@ -207,8 +239,10 @@
         <p>The App uses generative and transformational AI models. Output is <strong>synthetic and approximate</strong>. Pocket AI Labs makes no representation that any output will be accurate, flattering, appropriate, consistent, free of artefacts, or suitable for any particular purpose. Output may vary across devices, images, and app versions. You are responsible for reviewing all output before using or sharing it.</p>
 
         <h2>9. Intellectual Property and Third-Party Components</h2>
+
         <h3>9.1 The App</h3>
         <p>The App, including its software, design, branding, and bundled models and assets, is owned by Pocket AI Labs or its licensors and is protected by intellectual property law. Subject to these Terms, Pocket AI Labs grants you a personal, limited, non-exclusive, non-transferable, revocable licence to install and use the App on devices you own or control, for your own use.</p>
+
         <h3>9.2 Third-Party and Open-Source Components</h3>
         <p>The App incorporates third-party and open-source software, AI models, and libraries, each licensed under its own terms. Those terms govern your use of those components and, where they conflict with these Terms with respect to that component, those terms control. Attribution and licence notices are made available within the App or its documentation.</p>
 
@@ -224,8 +258,10 @@
         <p>Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited, including liability for fraud, or for death or personal injury caused by negligence.</p>
 
         <h2>12. Assumption of Risk and Indemnity</h2>
+
         <h3>12.1 You Assume All Risk</h3>
         <p><strong>If you choose to use the App, you do so at your own risk and you accept all responsibilities and consequences arising from that use</strong>, including your handling, storage, and sharing of images and your compliance with all applicable law.</p>
+
         <h3>12.2 Indemnity</h3>
         <p>You agree to indemnify, defend, and hold harmless Pocket AI Labs and its officers, directors, employees, contractors, and agents from and against any claim, demand, loss, liability, damage, cost, or expense (including reasonable legal fees) arising out of or relating to (a) your use of the App, (b) Your Content, (c) your saving, exporting, or sharing of any image, (d) your breach of these Terms, or (e) your violation of any law or of the rights of any third party.</p>
 
@@ -239,7 +275,7 @@
         <p>These Terms apply for as long as you use the App. You may terminate them at any time by uninstalling the App. Sections 5, 6, 8, 10, 11, 12, 16, and 17 survive termination.</p>
 
         <h2>16. Governing Law and Disputes</h2>
-        <p>These Terms are governed by the laws of the State of Delaware, USA, without regard to conflict-of-laws principles. The state and federal courts located in the State of Delaware will have exclusive jurisdiction over any dispute arising out of or relating to these Terms or the App, except that either party may seek injunctive relief in any court of competent jurisdiction. If you are a consumer, this Section does not deprive you of the protection of mandatory consumer-protection laws of your country of residence.</p>
+        <p>These Terms are governed by the laws of <strong>the State of Delaware, USA</strong>, without regard to conflict-of-laws principles. The state and federal courts located in <strong>the State of Delaware</strong> will have exclusive jurisdiction over any dispute arising out of or relating to these Terms or the App, except that either party may seek injunctive relief in any court of competent jurisdiction. If you are a consumer, this Section does not deprive you of the protection of mandatory consumer-protection laws of your country of residence.</p>
 
         <h2>17. General</h2>
         <ul>
@@ -253,8 +289,8 @@
         <h2>18. Contact</h2>
         <p>Questions about these Terms:</p>
         <p><strong>Pocket AI Labs</strong><br />
-        Email: pocketailabs@outlook.com<br />
-        Website: https://pocketailabs.com</p>
+        Email: <strong><a href="mailto:pocketailabs@outlook.com">pocketailabs@outlook.com</a></strong><br />
+        Website: <strong><a href="https://pocketailabs.com">https://pocketailabs.com</a></strong></p>
       </div>
     </section>
   </main>
@@ -269,13 +305,12 @@
         <div>
           <h4>Products</h4>
           <a href="kartoonify.html">Kartoonify</a>
-          <a href="#features">Features</a>
-          <a href="#how">How it works</a>
+          <a href="kartoonify.html#styles">Styles</a>
+          <a href="kartoonify.html#how">How it works</a>
         </div>
         <div>
           <h4>Apps</h4>
           <a href="kartoonify.html">Kartoonify</a>
-          <a href="../smartreceipts.html">SmartReceipts</a>
         </div>
         <div>
           <h4>Legal</h4>

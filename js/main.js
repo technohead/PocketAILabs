@@ -72,12 +72,6 @@ if (navToggle && mainNav) {
 var yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Live latency counter (purely decorative demo)
-const metric = document.getElementById("metricLat");
-if (metric) {
-  setInterval(() => { metric.textContent = 9 + Math.floor(Math.random() * 9); }, 1400);
-}
-
 // Scroll reveal
 const revealTargets = document.querySelectorAll(
   ".card, .step, .app-card, .section-head, .hero-cta, .hero-stats, .phone, .floating-chip, .ticker, .feature, .edition-card, .shot-frame, .gallery-session, .session"
@@ -267,12 +261,11 @@ bindNotifyForm("notifyForm", "notifyEmail", "notifyError", "notifyStatus", "Kart
   if (!body) return;
   var lines = [
     { t: "$ pocket-ai boot --profile local", c: "p" },
-    { t: "▸ model     kartoonify/sd15-int8 · 412 MB" },
-    { t: "▸ backend   metal · neural-engine" },
-    { t: "▸ session   isolated · no telemetry" },
-    { t: "▸ egress    0 bytes — radio silent", c: "ok" },
-    { t: "▸ inference 1.9s · fully on-device", c: "ok" },
-    { t: "▸ audit     privacy check … PASS", c: "ok" }
+    { t: "▸ model     kartoonify/sd15 · ~1 GB" },
+    { t: "▸ backend   qualcomm npu · vulkan gpu" },
+    { t: "▸ session   local · no account" },
+    { t: "▸ servers   none used for AI", c: "ok" },
+    { t: "▸ picture   ~12s on our test phone", c: "ok" }
   ];
   var caret = document.createElement("span");
   caret.className = "caret";
