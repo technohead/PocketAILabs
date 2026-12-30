@@ -269,10 +269,9 @@ bindNotifyForm("notifyForm", "notifyEmail", "notifyError", "notifyStatus", "Kart
     { t: "$ pocket-ai boot --profile local", c: "p" },
     { t: "▸ model     kartoonify/sd15-int8 · 412 MB" },
     { t: "▸ backend   metal · neural-engine" },
-    { t: "▸ session   isolated · no telemetry" },
-    { t: "▸ egress    0 bytes — radio silent", c: "ok" },
-    { t: "▸ inference 1.9s · fully on-device", c: "ok" },
-    { t: "▸ audit     privacy check … PASS", c: "ok" }
+    { t: "▸ session   local · no account" },
+    { t: "▸ servers   none used for AI", c: "ok" },
+    { t: "▸ inference 1.9s · fully on-device", c: "ok" }
   ];
   var caret = document.createElement("span");
   caret.className = "caret";
