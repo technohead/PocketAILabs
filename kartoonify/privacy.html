@@ -169,7 +169,7 @@
           <li><strong>App lifecycle events</strong> — for example, an <code>app_startup</code> event when the App launches and an <code>app_ready</code> event once initialization completes.</li>
           <li><strong>Actions in the App</strong> — for example, choosing a photo from the camera or gallery (not the photo itself), choosing a style, and starting, finishing, cancelling, or repeating a generation; saving, sharing, or discarding a result; opening, reusing, or deleting history; and camera permission choices.</li>
           <li><strong>Generation settings and performance</strong> — the style name (or "Custom"), slider and option settings, how long a generation took, and whether it succeeded.</li>
-          <li><strong>Safety checks</strong> — that a prompt, photo, or picture was stopped, and which check stopped it. For a prompt, this includes the entry on our block list or the rule that matched, but not the text you typed.</li>
+          <li><strong>Prompt checks</strong> — that a custom prompt was stopped, and the word on our block list that it matched, but not the rest of the text you typed.</li>
           <li><strong>Print orders, purchases, and upgrades</strong> — for example, opening the print products, the product type you tapped, whether you agreed to the upload and whether it worked, and whether you viewed, bought, or restored Premium or saw a trial or upgrade message. We do not receive your payment details.</li>
           <li><strong>Ads (Lite edition only)</strong> — whether ads were allowed by your consent choice, and whether a banner loaded, was shown, or was tapped, opened, or closed.</li>
           <li><strong>AI model and engine events</strong> — model downloads and loading, which engine was used, and errors or fallbacks.</li>
@@ -187,7 +187,7 @@
         </ul>
 
         <h3>4.3 What Analytics Data Never Contains</h3>
-        <p>Analytics and crash reports <strong>never include</strong> your photos, camera frames, generated images, face data, file contents, or the text of your custom prompts. If a prompt is blocked, the event names only the entry on our block list or the rule that matched. Stack traces and error messages describe code paths and failures, not image content.</p>
+        <p>Analytics and crash reports <strong>never include</strong> your photos, camera frames, generated images, face data, file contents, or the text of your custom prompts. If a prompt is blocked, the event names only the word on our block list that it matched. Stack traces and error messages describe code paths and failures, not image content.</p>
 
         <h3>4.4 Why We Collect It</h3>
         <ul>
