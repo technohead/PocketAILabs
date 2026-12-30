@@ -2,6 +2,14 @@
 
 Guidance for AI agents (Devin, Hermes, etc.) working on this repository.
 
+## Model selection
+
+- **Planning**: whenever generating a plan (Plan mode, design docs, change
+  proposals), switch to **Opus 5.6** (`/model opus 5.6`).
+- **`refine-tasks` skill**: also run it on **Opus 5.6**.
+- **Everything else**: use **SWE-2** (`/model swe-2`) — implementation, edits,
+  commands, exploration.
+
 ## Project Overview
 
 Static website for Pocket AI Labs, deployed to GitHub Pages via `.github/workflows/pages.yml`.
