@@ -64,6 +64,15 @@
     .pp-table th { background: var(--surface); color: var(--text); font-weight: 600; }
     .pp-table tr:last-child td { border-bottom: none; }
     .pp-table td:first-child { color: var(--text); font-weight: 500; }
+    .pp h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; color: var(--text); }
+    .pp h4 { font-size: 0.98rem; margin: 1.2rem 0 0.4rem; color: var(--text); }
+    .pp ol { margin: 0 0 1rem 1.4rem; color: var(--text-dim); list-style: decimal; }
+    .pp a { overflow-wrap: anywhere; }
+    .legal-table { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: 12px; }
+    .legal-table table { width: 100%; min-width: 600px; border-collapse: collapse; }
+    .legal-table th, .legal-table td { padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; font-size: 0.92rem; border-bottom: 1px solid var(--border); color: var(--text-dim); }
+    .legal-table th { background: var(--surface); color: var(--text); font-weight: 600; }
+    .legal-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -107,104 +116,198 @@
         <div class="pp-head">
           <span class="kicker">Legal</span>
           <h1>Privacy Policy for <span class="pp-app">Kartoonify</span></h1>
-          <p class="pp-meta">Last updated: October 18, 2026</p>
+          <p class="pp-meta">Last updated: December 30, 2026</p>
         </div>
+        <p>This Privacy Policy explains how <strong>Pocket AI Labs</strong> ("<strong>Pocket AI Labs</strong>", "<strong>we</strong>", "<strong>us</strong>", or "<strong>our</strong>") handles information in connection with the <strong>Kartoonify</strong> mobile application for iOS and Android (the "<strong>App</strong>").</p>
+        <p>This Policy should be read together with our [Terms of Service](TERMS_OF_SERVICE.md).</p>
 
-        <p>Pocket AI Labs ("<strong>Pocket AI Labs</strong>", "<strong>we</strong>", "<strong>us</strong>", or "<strong>our</strong>") respects your privacy. This Privacy Policy explains how we collect, use, share, and protect information when you use the <strong>Kartoonify</strong> mobile application for iOS and Android (the "<strong>App</strong>").</p>
-
-        <p>This policy works together with our <a href="terms.html">Terms of Service</a>. By using the App, you agree to the collection and use of information in accordance with this policy. If you do not agree, please do not use the App.</p>
-
-        <h2>1. Our Privacy Promise (Plain-Language Summary)</h2>
-        <p>This summary is for convenience only and is <strong>not legally binding</strong>. If it conflicts with the rest of this Policy, the rest controls.</p>
-        <div class="plain-highlight">
-          <ul>
-            <li><strong>Your images stay on your device.</strong> Kartoonify does all processing locally. Your original photos stay on your phone &mdash; we do <strong>not</strong> upload, send, store, or view your photos, camera frames, face data, or generated images. An image leaves your device only when you actively share it (by email, instant message, SMS, or another app) or consent to upload it when ordering an optional print product through Zazzle (see Section 5.2).</li>
-            <li><strong>Basic analytics only.</strong> We collect limited, non-image usage and crash data to improve reliability. This data does <strong>not</strong> include your photos.</li>
-            <li><strong>We do not sell your data.</strong> We do not sell your personal information to third parties. The <strong>full edition</strong> contains no ads and contacts no ad networks. The <strong>Lite edition</strong> shows banner ads served by Google AdMob &mdash; see Section 5.1.</li>
-            <li><strong>No personal accounts.</strong> You do not need to create an account or provide personal information to use the App.</li>
-            <li><strong>Your content is yours.</strong> You own your images and everything we generate. We never access them.</li>
-          </ul>
-        </div>
-
-        <h2>2. Information We Collect</h2>
-
-        <h3>2.1 We Do Not Collect Your Images or Face Data</h3>
-        <p>Because Kartoonify processes everything on your device, <strong>Pocket AI Labs does not collect, receive, store, or transmit your photos, camera frames, generated images, face images, face templates, or any biometric or face-derived data</strong>. No image content ever leaves your device through our systems.</p>
-        <p>This is true even for features like face swap or style transfer: all matching and generation happens on-device, and we have no ability to see or access what you process. The only image the App can transmit is a generated image you explicitly upload when ordering a print product &mdash; it goes directly from your device to Zazzle, never to us (see Section 5.2).</p>
-
-        <h3>2.2 Analytics and Diagnostics We Do Collect</h3>
-        <p>To understand how the App performs and to fix problems, we collect limited, <strong>non-image</strong> usage and diagnostic data:</p>
+        <h2>1. The Short Version</h2>
         <ul>
-          <li>App lifecycle events (for example, app startup and app-ready events);</li>
-          <li>Feature and screen usage, and counts of operations performed;</li>
-          <li>Performance metrics such as processing duration and whether an operation succeeded or failed;</li>
-          <li>Device and environment information (device model, OS version, app version, locale);</li>
-          <li>Crash reports and technical diagnostics, including crashes of native components.</li>
+          <li><strong>Your photos never leave your device automatically.</strong> All image processing — camera capture, face detection, face preservation, enhancement, super-resolution, and cartoon/anime generation — runs entirely on your device. We never upload or receive your original photos. A generated image leaves your device only through an explicit action you take — sharing it, or agreeing to an upload when ordering an optional print product. For print orders, we store a temporary copy of the generated image online (see Section 5.2).</li>
+          <li><strong>We collect basic analytics and crash diagnostics.</strong> These tell us how the App is used and when it breaks. They contain <strong>no image content and no face data</strong>.</li>
+          <li><strong>We do not require an account.</strong> We do not collect your name, email address, phone number, contacts, or precise location.</li>
+          <li><strong>We do not sell or share your personal information</strong> for advertising. The <strong>full edition</strong> contains no ads and contacts no ad networks or third-party trackers. The <strong>Lite edition</strong> shows banner ads served by Google AdMob — see Section 5.1.</li>
+          <li><strong>Anything you share is on you.</strong> Once you save or share an image, it is outside the App and outside our control.</li>
         </ul>
 
-        <h3>2.3 Information We Do Not Collect</h3>
-        <p>Unless you choose to contact us, we do not collect your name, email address, phone number, physical address, payment information, contacts, location data, microphone or audio recordings, or camera or gallery contents beyond what is processed on your device.</p>
-
-        <h2>3. How We Use Your Information</h2>
-        <p>We use the limited information we collect only to:</p>
+        <h2>2. Information We Do <strong>Not</strong> Collect</h2>
+        <p>We want to be explicit about this, because it is the core design principle of the App. Pocket AI Labs does <strong>not</strong> collect, transmit, receive, or store the following. The one exception is a generated image that you agree to upload for a print order (see Section 5.2):</p>
         <ul>
-          <li>Maintain and improve the App's performance and reliability;</li>
-          <li>Diagnose crashes and technical problems;</li>
-          <li>Understand general usage patterns to guide product decisions;</li>
-          <li>Comply with applicable law or enforce our <a href="terms.html">Terms of Service</a>.</li>
+          <li>Your photos, camera frames, imported images, or generated images;</li>
+          <li>Faces, facial images, face positions, or any other face-related or biometric data;</li>
+          <li>Any content, metadata, or EXIF data from images you process;</li>
+          <li>Your name, email address, phone number, postal address, or contacts;</li>
+          <li>Your precise (GPS) location;</li>
+          <li>Your photo library contents or an index of them.</li>
         </ul>
+        <p>We do not process your images on a server, back them up, or sync them. Your own device backups are separate: on iPhone and iPad, they may include the App's history (see Section 3). <strong>We cannot access your images unless you agree to upload one for a print order.</strong></p>
+        <p>The only way an image can be transmitted is through an action you initiate yourself — sharing it, or agreeing to an upload when ordering an optional print product (see Section 5.2). A shared image goes to the recipient you choose. A print image goes to our online storage, where Zazzle collects it.</p>
 
-        <h2>4. How Your Images Are Protected</h2>
-        <p>Because all processing is on-device, your images are not stored on any Pocket AI Labs server, cloud storage, or database, and we cannot access, view, or recover them.</p>
-        <p>Your original photos stay on your phone &mdash; nothing is uploaded or stored unless you choose to do so. An image leaves your device only when you actively share it (by email, instant message, SMS, or another app) or consent to upload it when ordering a print product through Zazzle (see Section 5.2). Face data is held only in memory during processing and is written to no database. Pocket AI Labs could not access your images even if it wanted to.</p>
-
-        <h2>5. Third-Party Services</h2>
-        <p>The App uses the following third-party services:</p>
-        <table class="pp-table">
-          <thead>
-            <tr><th>Service</th><th>Purpose</th><th>Info handled by provider</th></tr>
-          </thead>
+        <h2>3. Information Processed <strong>On Your Device Only</strong></h2>
+        <p>The following is processed locally on your device. It is never transmitted to us, except for a generated image that you agree to upload for a print order (see Section 5.2):</p>
+        <div class="legal-table"><table>
+          <thead><tr><th>Data</th><th>Purpose</th><th>Where it lives</th></tr></thead>
           <tbody>
-            <tr><td>Google Firebase Analytics</td><td>Usage analytics</td><td>Non-image usage and device data; not your photos</td></tr>
-            <tr><td>Google Firebase Crashlytics</td><td>Crash reporting</td><td>Crash and diagnostic data; not your photos</td></tr>
-            <tr><td>Google AdMob</td><td>Advertising (Lite edition only)</td><td>Advertising identifier, IP address / coarse location, device info, ad interactions, consent status &mdash; under <a href="https://policies.google.com/privacy">Google's privacy policy</a></td></tr>
-            <tr><td>Apple App Store / Google Play</td><td>Distribution, updates, purchases</td><td>Account and billing data governed by their terms</td></tr>
-            <tr><td>Zazzle</td><td>Print ordering (optional, user-initiated)</td><td>Uploaded image and order details, under <a href="https://www.zazzle.com/about/privacy-policy">Zazzle's privacy policy</a></td></tr>
+            <tr><td>Photos you capture or import</td><td>Input to the cartoonification pipeline</td><td>Your device only</td></tr>
+            <tr><td>Camera frames</td><td>Live preview and capture</td><td>Memory on your device; discarded after use</td></tr>
+            <tr><td>Face positions (where faces are in a picture)</td><td>Keeping faces recognizable and, if you turn it on, sharpening facial details</td><td>Memory on your device; discarded after processing. A temporary copy of the picture is made for face detection and deleted right afterwards</td></tr>
+            <tr><td>Generated / enhanced images</td><td>The result you preview and optionally save</td><td>Your device; saved to your photo library only if you choose. A temporary copy is stored online only if you agree to it for a print order</td></tr>
+            <tr><td>History of recent pictures: the original photo, the result, and the settings used, including any custom prompt</td><td>Letting you look at, share, or edit earlier pictures again</td><td>App storage on your device, until you delete them or newer ones replace them. On iPhone and iPad, your own device backups may include it</td></tr>
+            <tr><td>App settings and preferences</td><td>Remembering your choices between sessions</td><td>Local device storage</td></tr>
+            <tr><td>Downloaded AI model files</td><td>Running generation on-device</td><td>Local app storage on your device</td></tr>
           </tbody>
-        </table>
-        <p>We do not control these providers' privacy practices; review their own privacy policies. Your device's operating-system controls may let you limit some collection (for example, App Tracking Transparency on iOS or ad-ID settings).</p>
+        </table></div>
+        <p><strong>Device backups.</strong> The App's history is stored with its other data on your device. If you back up your iPhone or iPad, for example with iCloud Backup, the backup may include that history. Apple or your computer holds that backup, and we cannot access it. On Android, the App leaves its history out of Android's backups and device transfers.</p>
+        <p>Face-related data is used <strong>solely</strong> to perform the on-device operation you requested. It is held only while it is being processed, and is not written to a face database, not used to identify you, and not transmitted anywhere.</p>
+
+        <h2>4. Information We <strong>Do</strong> Collect (Analytics and Diagnostics)</h2>
+        <p>The App collects a limited amount of non-image usage and reliability data. This is the only data that leaves your device automatically as a result of our code — the only other transmissions are ones you initiate yourself, such as sharing an image or consenting to a print-order upload (see Section 5.2).</p>
+
+        <h3>4.1 Usage Analytics</h3>
+        <p>Collected via <strong>Google Firebase Analytics</strong>:</p>
+        <ul>
+          <li><strong>App lifecycle events</strong> — for example, an <code>app_startup</code> event when the App launches and an <code>app_ready</code> event once initialization completes.</li>
+          <li><strong>Actions in the App</strong> — for example, choosing a photo from the camera or gallery (not the photo itself), choosing a style, and starting, finishing, cancelling, or repeating a generation; saving, sharing, or discarding a result; opening, reusing, or deleting history; and camera permission choices.</li>
+          <li><strong>Generation settings and performance</strong> — the style name (or "Custom"), slider and option settings, how long a generation took, and whether it succeeded.</li>
+          <li><strong>Safety checks</strong> — that a prompt, photo, or picture was stopped, and which check stopped it. For a prompt, this includes the entry on our block list or the rule that matched, but not the text you typed.</li>
+          <li><strong>Print orders, purchases, and upgrades</strong> — for example, opening the print products, the product type you tapped, whether you agreed to the upload and whether it worked, and whether you viewed, bought, or restored Premium or saw a trial or upgrade message. We do not receive your payment details.</li>
+          <li><strong>Ads (Lite edition only)</strong> — whether ads were allowed by your consent choice, and whether a banner loaded, was shown, or was tapped, opened, or closed.</li>
+          <li><strong>AI model and engine events</strong> — model downloads and loading, which engine was used, and errors or fallbacks.</li>
+          <li><strong>Technical context attached to events</strong> — device performance tier, platform (iOS or Android), app version and build, device and graphics chip model, whether an AI model was preloaded, and which model was selected.</li>
+          <li><strong>Automatically collected Firebase Analytics data</strong> — app instance identifier, app version, device model, operating system version, language/locale, country derived coarsely from IP address, session count, and session duration. IP addresses are used by Firebase for coarse geographic inference and are not retained by us.</li>
+        </ul>
+
+        <h3>4.2 Crash and Error Diagnostics</h3>
+        <p>Collected via <strong>Google Firebase Crashlytics</strong>:</p>
+        <ul>
+          <li><strong>Native crashes</strong> on iOS and Android, including crash type, signal, and stack traces;</li>
+          <li><strong>Dart/Flutter errors</strong>, including framework errors and unhandled asynchronous errors, recorded as non-fatal reports with error messages and stack traces;</li>
+          <li><strong>AI engine crashes</strong>, including an <code>sd_engine_crash</code> event and a corresponding non-fatal exception when a background generation process terminates unexpectedly;</li>
+          <li><strong>Device state at time of crash</strong> — device model, OS version, app version, available memory, and whether the app was in the foreground.</li>
+        </ul>
+
+        <h3>4.3 What Analytics Data Never Contains</h3>
+        <p>Analytics and crash reports <strong>never include</strong> your photos, camera frames, generated images, face data, file contents, or the text of your custom prompts. If a prompt is blocked, the event names only the entry on our block list or the rule that matched. Stack traces and error messages describe code paths and failures, not image content.</p>
+
+        <h3>4.4 Why We Collect It</h3>
+        <ul>
+          <li>To measure reliability and fix crashes and defects;</li>
+          <li>To understand which features are used and how the App performs across device classes;</li>
+          <li>To prioritise improvements and detect regressions between releases.</li>
+        </ul>
+        <p>We do <strong>not</strong> use this data for advertising, profiling, or resale.</p>
+
+        <h2>5. Network Activity</h2>
+        <p>The App communicates over the network only for:</p>
+        <ol>
+          <li><strong>Analytics and crash reporting</strong> to Google Firebase, as described in Section 4;</li>
+          <li><strong>AI model downloads</strong>, when a required model checkpoint is not already present on your device. These downloads fetch model files only — <strong>no image data or personal data is sent</strong> as part of a model download;</li>
+          <li><strong>App updates and any purchases</strong>, handled by the Apple App Store or Google Play under their own privacy policies;</li>
+          <li><strong>Transmissions you initiate yourself</strong>, such as sending an image through the system share sheet to another app or service you choose, or agreeing to upload a generated image when ordering a print product (see Section 5.2);</li>
+          <li><strong>Ad serving and consent (Lite edition only)</strong> — described in Section 5.1.</li>
+        </ol>
+        <p>The full edition does not contact advertising networks or third-party trackers.</p>
 
         <h3>5.1 Advertising (Kartoonify Lite)</h3>
         <p>The <strong>Lite edition</strong> of the App displays a banner ad served by <strong>Google AdMob</strong> on certain screens. The <strong>full edition</strong> contains no advertising.</p>
+        <p>In the Lite edition:</p>
         <ul>
-          <li><strong>Consent comes first.</strong> On first launch the App presents a consent dialog (Google's User Messaging Platform) where required by law &mdash; for example in the EEA and UK. If consent is not granted, the App serves no personalized ads and may serve no ads at all.</li>
-          <li><strong>Data processed by the ad SDK.</strong> To serve and measure ads, Google's Mobile Ads SDK may process your advertising identifier (where permitted), IP address (from which coarse location is derived), device information, app-instance identifiers, and your ad interactions and consent status. This data is collected by Google under its own policies &mdash; it is not sent to Pocket AI Labs and contains no image content or face data.</li>
+          <li><strong>Consent comes first.</strong> On first launch the App presents a consent dialog (Google's User Messaging Platform) where required by law — for example in the EEA and UK. If consent is not granted, the App serves no personalized ads and may serve no ads at all.</li>
+          <li><strong>Data processed by the ad SDK.</strong> To serve and measure ads, Google's Mobile Ads SDK may process your advertising identifier (where permitted), IP address (from which coarse location is derived), device information, app-instance identifiers, and your ad interactions and consent status. This data is collected by Google under its own policies — it is not sent to Pocket AI Labs and contains no image content or face data.</li>
           <li><strong>Revisiting your choice.</strong> You can reopen the consent dialog at any time from the App's About sheet via <strong>Privacy options</strong>, and can reset or opt out of ad personalization in your device's ad settings.</li>
         </ul>
 
-        <h3>5.2 Print ordering via Zazzle (optional, user-initiated)</h3>
+        <h3>5.2 Print Ordering (Optional, User-Initiated)</h3>
         <p>The App offers optional print products (such as posters, canvases, and mugs) fulfilled by <strong>Zazzle</strong>. This feature is never triggered automatically:</p>
         <ul>
           <li><strong>Consent comes first.</strong> Tapping a product tile presents a consent prompt; nothing is uploaded unless you agree.</li>
-          <li><strong>What is uploaded.</strong> With your consent, the generated image you are viewing is uploaded from your device to Zazzle's servers so the product page can be pre-filled with it. Pocket AI Labs does not receive or store a copy &mdash; the upload goes directly from your device to Zazzle.</li>
-          <li><strong>If you decline or the upload fails.</strong> The App opens a plain link to the Zazzle product page containing no image; you can still order by adding an image on Zazzle's site yourself.</li>
-          <li><strong>Zazzle's processing.</strong> Once uploaded, your image and any order details you provide are processed by Zazzle under its own <a href="https://www.zazzle.com/about/privacy-policy">privacy policy</a>.</li>
+          <li><strong>What is uploaded.</strong> With your consent, a copy of the generated image you are viewing, prepared for printing, is uploaded to Pocket AI Labs' online storage, which is hosted by Google Firebase. Your original photo is not uploaded.</li>
+          <li><strong>How Zazzle gets it.</strong> The App opens Zazzle with a link to that copy, so Zazzle can add it to the product page.</li>
+          <li><strong>Who can see it.</strong> The copy is stored under a long, random web address and is not listed anywhere, but <strong>anyone who has the address can open it</strong>.</li>
+          <li><strong>How long we keep it.</strong> Our copy is deleted automatically, usually within 2 days. This does not delete any copy that Zazzle has made.</li>
+          <li><strong>What we use it for.</strong> Only to fulfil your print request. We do not use it for anything else.</li>
+          <li><strong>If you decline or the upload fails.</strong> If you decline, nothing is uploaded. In both cases, the App opens a plain link to the Zazzle product page containing no image; you can still order by adding an image on Zazzle's site yourself.</li>
+          <li><strong>Zazzle's processing.</strong> The image Zazzle collects and any order details you provide are processed by Zazzle under its own privacy policy: <a href="https://www.zazzle.com/about/privacy-policy">https://www.zazzle.com/about/privacy-policy</a>.</li>
         </ul>
 
-        <h2>6. Children's Privacy</h2>
-        <p>The App is not intended for children under 13 (or the minimum age required by your jurisdiction). We do not knowingly collect personal information from children. If you believe a child has used the App, please contact us so we can take appropriate steps. You should supervise children's use of any app that captures photos.</p>
+        <h2>6. Device Permissions</h2>
+        <p>The App requests the following permissions. You may grant or deny each one, and you can change your choice at any time in your device settings. Denying a permission may disable the related feature but does not send us any additional data.</p>
+        <div class="legal-table"><table>
+          <thead><tr><th>Permission</th><th>Why it is requested</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Camera</strong></td><td>To capture photos for cartoonification. Frames are processed on-device.</td></tr>
+            <tr><td><strong>Photo library / storage (read)</strong></td><td>To let you import an existing photo.</td></tr>
+            <tr><td><strong>Photo library / storage (write)</strong></td><td>To save your generated image to your device when you choose to save it.</td></tr>
+          </tbody>
+        </table></div>
 
-        <h2>7. Your Rights</h2>
-        <p>Depending on where you live, you may have rights regarding any personal data we hold about you, including the right to access, correct, delete, or port that data, and to object to or restrict its use. Because we collect minimal personal data, these rights are limited in practice. You can also exercise some privacy controls through your device's operating-system settings; in the Lite edition, you can revisit your advertising consent at any time from the App's About sheet via <strong>Privacy options</strong>. To exercise any rights, contact us using the details in Section 9.</p>
+        <h2>7. Third-Party Services</h2>
+        <div class="legal-table"><table>
+          <thead><tr><th>Provider</th><th>Service</th><th>What it receives</th><th>Their policy</th></tr></thead>
+          <tbody>
+            <tr><td>Google (Firebase)</td><td>Analytics</td><td>App and usage events (see Section 4.1), app instance ID, device/OS/app version, coarse country</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
+            <tr><td>Google (Firebase)</td><td>Crashlytics</td><td>Crash and error reports, stack traces, device state</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
+            <tr><td>Google (Firebase)</td><td>Cloud Storage for print orders (user-initiated)</td><td>The generated image you agree to upload</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
+            <tr><td>Google (AdMob)</td><td>Advertising (Lite edition only)</td><td>Advertising identifier, IP address / coarse location, device info, ad interactions, consent status</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+            <tr><td>Apple</td><td>App Store distribution</td><td>Download and purchase data collected independently by Apple</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
+            <tr><td>Google</td><td>Google Play distribution</td><td>Download and purchase data collected independently by Google</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+            <tr><td>Zazzle</td><td>Print ordering (user-initiated)</td><td>The generated image, collected from our storage; order details</td><td><a href="https://www.zazzle.com/about/privacy-policy">https://www.zazzle.com/about/privacy-policy</a></td></tr>
+          </tbody>
+        </table></div>
+        <p>Face detection in the App uses <strong>Google ML Kit's on-device face detection</strong>, which runs locally and does not transmit image data to Google.</p>
+        <p>These providers process data under their own privacy policies and act as our processors where applicable. AdMob in the Lite edition processes data under Google's advertising policies for the purpose of serving and measuring ads; we do not authorise any other provider to use your data for advertising purposes.</p>
 
         <h2>8. Data Retention</h2>
-        <p>We retain only the limited analytics and diagnostic data needed for the purposes in this Policy, for as long as necessary to provide and improve the App, or as required by law. We do not retain any image content from the App.</p>
+        <ul>
+          <li><strong>Your images and face data:</strong> retained only on your device, for as long as you keep them, except for print uploads. The App's history keeps a limited number of recent pictures and removes older ones automatically. You can delete them yourself at any time. We cannot delete, recover, or restore images on your device or in your own device backups.</li>
+          <li><strong>Print uploads:</strong> our copy of a generated image you agreed to upload is deleted automatically, usually within 2 days (see Section 5.2).</li>
+          <li><strong>Analytics data:</strong> retained by Firebase Analytics according to our configured retention setting (default: <strong>14 months</strong>), after which it is deleted or aggregated.</li>
+          <li><strong>Crash reports:</strong> retained by Crashlytics for approximately <strong>90 days</strong> for open issues, per Google's standard retention.</li>
+        </ul>
 
-        <h2>9. Contact Us</h2>
-        <p>Questions about this Privacy Policy or your data:</p>
+        <h2>9. Your Rights and Choices</h2>
+
+        <h3>9.1 Limiting Analytics Collection</h3>
+        <p>Analytics and crash diagnostics as described in Section 4 are collected as part of the App's normal operation. The App does not currently provide an in-app setting to disable them. You can limit or stop collection by:</p>
+        <ul>
+          <li><strong>iOS:</strong> reviewing the controls under Settings → Privacy &amp; Security, including Analytics &amp; Improvements;</li>
+          <li><strong>Android:</strong> reviewing the controls under Settings → Google → Ads and the App's entry in Settings → Apps;</li>
+          <li><strong>Advertising consent (Lite edition):</strong> reopening the consent dialog via the About sheet's <strong>Privacy options</strong> action, or adjusting ad personalization in your device's ad settings;</li>
+          <li>Uninstalling the App, which stops all collection.</li>
+        </ul>
+
+        <h3>9.2 Legal Rights</h3>
+        <p>Depending on where you live, you may have the right to access, correct, delete, restrict, or object to the processing of your personal data, and to data portability. Because we do not maintain accounts, the data we can act on is limited to analytics and crash records associated with your app instance identifier, and to a print upload that has not yet been deleted, if you can give us its web address. To make a request, contact us at the address in Section 14; we may ask for information to locate the relevant records.</p>
+        <p><strong>EEA/UK users:</strong> we rely on our <strong>legitimate interests</strong> in maintaining a reliable, secure, and functional application as the legal basis for collecting the analytics and crash diagnostics described in Section 4. You may object to processing based on legitimate interests, and you may lodge a complaint with your local supervisory authority.</p>
+        <p><strong>California users:</strong> we do not sell or share personal information as those terms are defined under the CCPA/CPRA, and we do not knowingly collect sensitive personal information. You have the right to know, delete, correct, and to be free from discrimination for exercising these rights.</p>
+
+        <h2>10. Biometric and Face Data</h2>
+        <p>The App detects where faces are in a picture so that it can keep them recognizable and, if you turn on face enhancement, sharpen facial details. It does not swap faces, and it does not create face embeddings, faceprints, or face templates. We treat face data seriously:</p>
+        <ul>
+          <li><strong>All of this runs on your device.</strong> Face positions are never transmitted to Pocket AI Labs or any third party. A generated image — which may contain a face — leaves your device only through an explicit action you take, such as sharing it or ordering a print (see Section 5.2).</li>
+          <li><strong>It is transient.</strong> Face positions are held in memory only while the picture is being processed. The temporary copy of the picture made for face detection is deleted right afterwards. We do not keep a face or biometric database.</li>
+          <li><strong>It is not used to identify you.</strong> We do not match faces against any database, do not build face profiles, and do not use face data for authentication or recognition of individuals.</li>
+          <li><strong>You are responsible for consent.</strong> If you process a photo containing another person, you are responsible for obtaining that person's consent as required by law in your jurisdiction.</li>
+        </ul>
+        <p>Depending on where you live, facial data may be regulated as biometric information (for example, under the Illinois Biometric Information Privacy Act or Article 9 of the GDPR). By using the face-related features, you direct the App to perform these on-device operations on the images you supply, and you are responsible for having the rights and consents necessary to do so.</p>
+
+        <h2>11. Children's Privacy</h2>
+        <p>The App is not directed to children under 13 (or the equivalent minimum age in your jurisdiction), and we do not knowingly collect personal information from them. If you believe a child has provided personal information to us, contact us and we will delete the associated analytics records.</p>
+
+        <h2>12. Security</h2>
+        <p>Because your images never leave your device unless you explicitly share or print them, the primary safeguard for them is your device itself — we strongly recommend a device passcode, biometric lock, and device encryption. A print upload is protected only by its random web address until it is deleted (see Section 5.2). For the limited analytics and crash data we collect, transmission is encrypted in transit (TLS) and storage is handled by Google Firebase under its security controls. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
+
+        <h2>13. International Transfers</h2>
+        <p>Analytics and crash data are processed by Google on infrastructure that may be located in the United States and other countries. Where personal data is transferred out of the EEA or UK, Google's Standard Contractual Clauses and supplementary measures apply. No image data is sent to our analytics providers. An image you agree to upload when ordering a print is stored by Google Firebase on our behalf and then processed by Zazzle under its own policy. Both may involve processing in the United States or other countries.</p>
+
+        <h2>14. Changes to This Policy</h2>
+        <p>We may update this Policy from time to time. The "Last updated" date above reflects the most recent revision. Material changes will be communicated through the App or the app store listing where reasonably practicable. Continued use of the App after changes take effect constitutes acceptance of the updated Policy.</p>
+
+        <h2>15. Contact Us</h2>
+        <p>Questions, requests, or complaints about this Policy or your data:</p>
         <p><strong>Pocket AI Labs</strong><br />
-        Email: pocketailabs@outlook.com<br />
-        Website: https://pocketailabs.com</p>
+        Email: <strong><a href="mailto:pocketailabs@outlook.com">pocketailabs@outlook.com</a></strong><br />
+        Website: <strong><a href="https://pocketailabs.com">https://pocketailabs.com</a></strong></p>
       </div>
     </section>
   </main>
