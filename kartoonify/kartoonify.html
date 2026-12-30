@@ -350,18 +350,18 @@
             pictures.
           </p>
           <ul class="check-list">
-            <li><span class="tick perf-check-highlight" aria-hidden="true">&#10003;</span><b>iOS → Neural Engine</b><span class="desc perf-check-highlight">&mdash; runs on Apple&rsquo;s <b>Core ML</b> pipeline on the Neural Engine, with Metal as a lightweight fallback. It needs only a handful of sampling steps.</span></li>
+            <li><span class="tick perf-check-highlight" aria-hidden="true">&#10003;</span><b>iOS → Neural Engine</b><span class="desc perf-check-highlight">&mdash; runs on Apple&rsquo;s <b>Core ML</b> pipeline on the Neural Engine. It needs only a handful of sampling steps.</span></li>
             <li><span class="tick perf-check-highlight" aria-hidden="true">&#10003;</span><b>Snapdragon → NPU</b><span class="desc perf-check-highlight">&mdash; routes to Qualcomm&rsquo;s <b>QNN / HTP</b> NPU, matched to the exact Snapdragon generation (V68, V69, V73+). Everything else on Android falls back to the Vulkan GPU, then the CPU.</span></li>
             <li><span class="tick" aria-hidden="true">&#10003;</span><b>Private</b><span class="desc">&mdash; your photos stay on your device unless you share them. A finished picture is uploaded only if you agree to it for a print order.</span></li>
             <li><span class="tick" aria-hidden="true">&#10003;</span><b>Works offline after setup</b><span class="desc">&mdash; once the model is downloaded, generate avatars on a flight, in a tunnel, or anywhere without signal.</span></li>
-            <li><span class="tick" aria-hidden="true">&#10003;</span><b>Face-perfect</b><span class="desc">&mdash; two-pass mask-based preservation with ML Kit keeps your likeness accurate.</span></li>
-            <li><span class="tick" aria-hidden="true">&#10003;</span><b>Graceful fallback</b><span class="desc">&mdash; if a fast engine is unavailable (older phones, throttling), Kartoonify seamlessly moves to the next engine &mdash; never stalls.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><b>Made to look like you</b><span class="desc">&mdash; for most styles, faces are found on your phone and handled separately to help keep your likeness. You choose how strongly.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><b>Android backup engines</b><span class="desc">&mdash; if the NPU can&rsquo;t be used, Kartoonify can switch to the graphics chip, then the CPU. That can be much slower, and may need another model download. If your phone gets too hot, it waits for it to cool down.</span></li>
           </ul>
         </div>
         <div class="perf-stats">
           <div class="stat"><b>Core ML</b><span>iOS Neural Engine</span></div>
           <div class="stat"><b>HTP NPU</b><span>Snapdragon QNN</span></div>
-          <div class="stat"><b>3–4</b><span>optimal engines</span></div>
+          <div class="stat"><b>GPU</b><span>Vulkan on other Android phones</span></div>
           <div class="stat"><b>0</b><span>original photos uploaded by us</span></div>
         </div>
       </div>
