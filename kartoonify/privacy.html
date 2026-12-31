@@ -124,7 +124,7 @@
         <h2>1. The Short Version</h2>
         <ul>
           <li><strong>Your photos never leave your device automatically.</strong> All image processing — camera capture, face detection, face preservation, enhancement, super-resolution, and cartoon/anime generation — runs entirely on your device. We never upload or receive your original photos. A generated image leaves your device only through an explicit action you take — sharing it, or agreeing to an upload when ordering an optional print product. For print orders, we store a temporary copy of the generated image online (see Section 5.2).</li>
-          <li><strong>We collect basic analytics and crash diagnostics.</strong> These tell us how the App is used and when it breaks. They contain <strong>no image content and no face data</strong>.</li>
+          <li><strong>We collect basic analytics and crash diagnostics.</strong> These tell us how the App is used and when it breaks. Google's face-detection library also sends Google technical data about its own use (see Section 4.3). None of this contains <strong>image content or face data</strong>.</li>
           <li><strong>We do not require an account.</strong> We do not collect your name, email address, phone number, contacts, or precise location.</li>
           <li><strong>We do not sell or share your personal information</strong> for advertising. The <strong>full edition</strong> contains no ads and contacts no ad networks or third-party trackers. The <strong>Lite edition</strong> shows banner ads served by Google AdMob — see Section 5.1.</li>
           <li><strong>Anything you share is on you.</strong> Once you save or share an image, it is outside the App and outside our control.</li>
@@ -162,7 +162,7 @@
         <p>Face-related data is used <strong>solely</strong> to perform the on-device operation you requested. It is held only while it is being processed, and is not written to a face database, not used to identify you, and not transmitted anywhere.</p>
 
         <h2>4. Information We <strong>Do</strong> Collect (Analytics and Diagnostics)</h2>
-        <p>The App collects a limited amount of non-image usage and reliability data. This is the only data that leaves your device automatically as a result of our code — the only other transmissions are ones you initiate yourself, such as sharing an image or consenting to a print-order upload (see Section 5.2).</p>
+        <p>The App collects a limited amount of non-image usage and reliability data. This section covers all the usage and reliability data that leaves your device automatically, including data sent by the Google libraries in the App. Section 5 lists everything the App uses the network for.</p>
 
         <h3>4.1 Usage Analytics</h3>
         <p>Collected via <strong>Google Firebase Analytics</strong>:</p>
@@ -187,10 +187,19 @@
           <li><strong>Device state at time of crash</strong> — device model, OS version, app version, available memory, and whether the app was in the foreground.</li>
         </ul>
 
-        <h3>4.3 What Analytics Data Never Contains</h3>
-        <p>Analytics and crash reports <strong>never include</strong> your photos, camera frames, generated images, face data, file contents, or the text of your custom prompts. If a prompt is blocked, the event names only the entry on our block list or the rule that matched. Stack traces and error messages describe code paths and failures, not image content.</p>
+        <h3>4.3 Face-Detection Library Metrics</h3>
+        <p>The App finds faces with <strong>Google ML Kit</strong>. Your pictures and the detection results stay on your device, but the library sends Google technical data about its own use:</p>
+        <ul>
+          <li><strong>Device and app</strong> — device model, operating system version, available AI hardware, app identifier, and app version;</li>
+          <li><strong>An installation identifier</strong> — specific to this installation of the App, and not intended to identify you or your device;</li>
+          <li><strong>How the library ran</strong> — events such as starting up or detecting faces, speed, error codes, and settings such as image format and size.</li>
+        </ul>
+        <p>Google uses this data to measure performance, fix and improve the library, and detect misuse. It goes directly to Google, and we do not receive it.</p>
 
-        <h3>4.4 Why We Collect It</h3>
+        <h3>4.4 What Analytics Data Never Contains</h3>
+        <p>Analytics, crash reports, and face-detection library metrics <strong>never include</strong> your photos, camera frames, generated images, face data, file contents, or the text of your custom prompts. If a prompt is blocked, the event names only the entry on our block list or the rule that matched. Stack traces and error messages describe code paths and failures, not image content.</p>
+
+        <h3>4.5 Why We Collect It</h3>
         <ul>
           <li>To measure reliability and fix crashes and defects;</li>
           <li>To understand which features are used and how the App performs across device classes;</li>
@@ -201,7 +210,7 @@
         <h2>5. Network Activity</h2>
         <p>The App communicates over the network only for:</p>
         <ol>
-          <li><strong>Analytics and crash reporting</strong> to Google Firebase, as described in Section 4;</li>
+          <li><strong>Analytics, crash reporting, and face-detection library metrics</strong>, sent to Google as described in Section 4. The face-detection library may also contact Google for updates and compatibility information;</li>
           <li><strong>AI model downloads</strong>, when a required model checkpoint is not already present on your device. These downloads fetch model files only — <strong>no image data or personal data is sent</strong> as part of a model download;</li>
           <li><strong>App updates and any purchases</strong>, handled by the Apple App Store or Google Play under their own privacy policies;</li>
           <li><strong>Transmissions you initiate yourself</strong>, such as sending an image through the system share sheet to another app or service you choose, or agreeing to upload a generated image when ordering a print product (see Section 5.2);</li>
@@ -249,13 +258,14 @@
             <tr><td>Google (Firebase)</td><td>Analytics</td><td>App and usage events (see Section 4.1), app instance ID, device/OS/app version, coarse country</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
             <tr><td>Google (Firebase)</td><td>Crashlytics</td><td>Crash and error reports, stack traces, device state</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
             <tr><td>Google (Firebase)</td><td>Cloud Storage for print orders (user-initiated)</td><td>The generated image you agree to upload</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
+            <tr><td>Google (ML Kit)</td><td>Face detection on your device</td><td>Technical data about the library's use (see Section 4.3), not pictures or detection results</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
             <tr><td>Google (AdMob)</td><td>Advertising (Lite edition only)</td><td>Advertising identifier, IP address / coarse location, device info, ad interactions, consent status</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
             <tr><td>Apple</td><td>App Store distribution</td><td>Download and purchase data collected independently by Apple</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
             <tr><td>Google</td><td>Google Play distribution</td><td>Download and purchase data collected independently by Google</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
             <tr><td>Zazzle</td><td>Print ordering (user-initiated)</td><td>The generated image, collected from our storage; order details</td><td><a href="https://www.zazzle.com/about/privacy-policy">https://www.zazzle.com/about/privacy-policy</a></td></tr>
           </tbody>
         </table></div>
-        <p>Face detection in the App uses <strong>Google ML Kit's on-device face detection</strong>, which runs locally and does not transmit image data to Google.</p>
+        <p>Face detection in the App uses <strong>Google ML Kit's on-device face detection</strong>, which runs locally and does not send your pictures or the detection results to Google. It does send Google technical data about its own use (see Section 4.3).</p>
         <p>These providers process data under their own privacy policies and act as our processors where applicable. AdMob in the Lite edition processes data under Google's advertising policies for the purpose of serving and measuring ads; we do not authorise any other provider to use your data for advertising purposes.</p>
 
         <h2>8. Data Retention</h2>
@@ -264,12 +274,13 @@
           <li><strong>Print uploads:</strong> our copy of a generated image you agreed to upload is deleted automatically, usually within 2 days (see Section 5.2).</li>
           <li><strong>Analytics data:</strong> retained by Firebase Analytics according to our configured retention setting (default: <strong>14 months</strong>), after which it is deleted or aggregated.</li>
           <li><strong>Crash reports:</strong> retained by Crashlytics for approximately <strong>90 days</strong> for open issues, per Google's standard retention.</li>
+          <li><strong>Face-detection library metrics:</strong> kept by Google under its own privacy policy. We do not receive them and cannot delete them.</li>
         </ul>
 
         <h2>9. Your Rights and Choices</h2>
 
         <h3>9.1 Limiting Analytics Collection</h3>
-        <p>Analytics and crash diagnostics as described in Section 4 are collected as part of the App's normal operation. The App does not currently provide an in-app setting to disable them. You can limit or stop collection by:</p>
+        <p>Analytics, crash diagnostics, and face-detection library metrics as described in Section 4 are collected as part of the App's normal operation. The App does not currently provide an in-app setting to disable them. You can limit or stop collection by:</p>
         <ul>
           <li><strong>iOS:</strong> reviewing the controls under Settings → Privacy &amp; Security, including Analytics &amp; Improvements;</li>
           <li><strong>Android:</strong> reviewing the controls under Settings → Google → Ads and the App's entry in Settings → Apps;</li>
@@ -279,7 +290,7 @@
 
         <h3>9.2 Legal Rights</h3>
         <p>Depending on where you live, you may have the right to access, correct, delete, restrict, or object to the processing of your personal data, and to data portability. Because we do not maintain accounts, the data we can act on is limited to analytics and crash records associated with your app instance identifier, and to a print upload that has not yet been deleted, if you can give us its web address. To make a request, contact us at the address in Section 15; we may ask for information to locate the relevant records.</p>
-        <p><strong>EEA/UK users:</strong> we rely on our <strong>legitimate interests</strong> in maintaining a reliable, secure, and functional application as the legal basis for collecting the analytics and crash diagnostics described in Section 4. You may object to processing based on legitimate interests, and you may lodge a complaint with your local supervisory authority.</p>
+        <p><strong>EEA/UK users:</strong> we rely on our <strong>legitimate interests</strong> in maintaining a reliable, secure, and functional application as the legal basis for collecting the analytics, crash diagnostics, and face-detection library metrics described in Section 4. You may object to processing based on legitimate interests, and you may lodge a complaint with your local supervisory authority.</p>
         <p><strong>California users:</strong> we do not sell or share personal information as those terms are defined under the CCPA/CPRA, and we do not knowingly collect sensitive personal information. You have the right to know, delete, correct, and to be free from discrimination for exercising these rights.</p>
 
         <h2>10. Biometric and Face Data</h2>
@@ -299,7 +310,7 @@
         <p>Because your images never leave your device unless you explicitly share or print them, the primary safeguard for them is your device itself — we strongly recommend a device passcode, biometric lock, and device encryption. A print upload is protected only by its random web address until it is deleted (see Section 5.2). For the limited analytics and crash data we collect, transmission is encrypted in transit (TLS) and storage is handled by Google Firebase under its security controls. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
 
         <h2>13. International Transfers</h2>
-        <p>Analytics and crash data are processed by Google on infrastructure that may be located in the United States and other countries. Where personal data is transferred out of the EEA or UK, Google's Standard Contractual Clauses and supplementary measures apply. No image data is sent to our analytics providers. An image you agree to upload when ordering a print is stored by Google Firebase on our behalf and then processed by Zazzle under its own policy. Both may involve processing in the United States or other countries.</p>
+        <p>Analytics data, crash data, and face-detection library metrics are processed by Google on infrastructure that may be located in the United States and other countries. Where personal data is transferred out of the EEA or UK, Google's Standard Contractual Clauses and supplementary measures apply. No image data is sent to our analytics providers. An image you agree to upload when ordering a print is stored by Google Firebase on our behalf and then processed by Zazzle under its own policy. Both may involve processing in the United States or other countries.</p>
 
         <h2>14. Changes to This Policy</h2>
         <p>We may update this Policy from time to time. The "Last updated" date above reflects the most recent revision. Material changes will be communicated through the App or the app store listing where reasonably practicable. Continued use of the App after changes take effect constitutes acceptance of the updated Policy.</p>
